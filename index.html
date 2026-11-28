@@ -347,7 +347,7 @@
 
     .popout-bio {
       font-size: 13px;
-      line-height: 1.42;
+      line-height: 1.45;
       color: #dbdee1;
       white-space: pre-line;
       background-color: #2b2d31;
@@ -588,7 +588,7 @@
                     </div>
                   </div>
 
-                  <div class="popout-bio" id="card-bio-1448088210667209068" style="display: none;"></div>
+                  <div class="popout-bio" id="card-bio-1448088210667209068">"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"</div>
 
                   <div class="discord-stack">
                     <div id="card-activity-1448088210667209068" style="display: none;"></div>
@@ -702,6 +702,9 @@
 
   <script>
     const USER_IDS = ['1448088210667209068', '1457651136189304931'];
+    const PINNED_BIOS = {
+      '1448088210667209068': `"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"`
+    };
     const activityTimers = {};
 
     const DISCORD_FLAGS = [
@@ -758,8 +761,9 @@
     function renderBio(userId, bioText) {
       const bioEl = document.getElementById(`card-bio-${userId}`);
       if (!bioEl) return;
-      if (bioText && String(bioText).trim()) {
-        bioEl.textContent = String(bioText).trim();
+      const finalBio = PINNED_BIOS[userId] || (bioText ? String(bioText).trim() : '');
+      if (finalBio) {
+        bioEl.textContent = finalBio;
         bioEl.style.display = 'block';
       } else {
         bioEl.textContent = '';
@@ -808,6 +812,8 @@
     }
 
     async function fetchProfileMetadata(userId) {
+      renderBio(userId, '');
+
       const bust = Date.now();
       const endpoints = [
         `https://japi.rest/discord/v1/user/${userId}?t=${bust}`,
@@ -909,9 +915,7 @@
         menuPreview.textContent = '';
       }
 
-      if (data.kv && data.kv.bio) {
-        renderBio(userId, data.kv.bio);
-      }
+      renderBio(userId, data.kv && data.kv.bio ? data.kv.bio : '');
 
       if (activityTimers[userId]) {
         clearInterval(activityTimers[userId]);
