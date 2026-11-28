@@ -421,7 +421,7 @@
       transition: width 0.25s linear;
     }
 
-    /* Right Panel: Status Row + Brick Buttons + Quote Box */
+    /* Right Panel: Blank Box + Brick Buttons + Quote Box */
     .right-panel {
       display: flex;
       flex-direction: column;
@@ -433,28 +433,8 @@
       background-color: #2b2d31;
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 8px;
+      min-height: 42px;
       overflow: hidden;
-    }
-
-    .discord-menu-item {
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13.5px;
-      color: #dbdee1;
-    }
-
-    .menu-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .menu-status-mini {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
     }
 
     /* Clean Brick Buttons */
@@ -492,7 +472,7 @@
     .brick-xbox { background-color: #107C10; }
     .brick-pinterest { background-color: #E60023; }
 
-    /* Quote Box Where Arrow Points */
+    /* Quote Box */
     .right-quote-box {
       background-color: #1e1f22;
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -570,17 +550,9 @@
                 </div>
               </div>
 
-              <!-- Status Row + Brick Buttons + Quote Where Arrow Points -->
+              <!-- Blank Box + Brick Buttons + Quote -->
               <div class="right-panel">
-                <div class="discord-menu-box">
-                  <div class="discord-menu-item">
-                    <div class="menu-left">
-                      <span class="menu-status-mini" id="menu-dot-1448088210667209068"></span>
-                      <span id="menu-status-label-1448088210667209068">Offline</span>
-                    </div>
-                    <span id="menu-custom-preview-1448088210667209068"></span>
-                  </div>
-                </div>
+                <div class="discord-menu-box"></div>
 
                 <div class="bricks-grid">
                   <a href="https://discord.com/users/1448088210667209068" class="brick-btn brick-discord" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -643,17 +615,9 @@
                 </div>
               </div>
 
-              <!-- Status Row + Brick Buttons -->
+              <!-- Blank Box + Brick Buttons -->
               <div class="right-panel">
-                <div class="discord-menu-box">
-                  <div class="discord-menu-item">
-                    <div class="menu-left">
-                      <span class="menu-status-mini" id="menu-dot-1457651136189304931"></span>
-                      <span id="menu-status-label-1457651136189304931">Offline</span>
-                    </div>
-                    <span id="menu-custom-preview-1457651136189304931"></span>
-                  </div>
-                </div>
+                <div class="discord-menu-box"></div>
 
                 <div class="bricks-grid">
                   <a href="https://discord.com/users/1457651136189304931" class="brick-btn brick-discord" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -877,23 +841,13 @@
       }
 
       const status = data.discord_status || 'offline';
-      const statusNames = {
-        online: 'Online',
-        idle: 'Idle',
-        dnd: 'Do Not Disturb',
-        offline: 'Offline'
-      };
-
       applyStatusClass(document.getElementById(`mini-dot-${userId}`), status);
       applyStatusClass(document.getElementById(`card-dot-${userId}`), status);
-      applyStatusClass(document.getElementById(`menu-dot-${userId}`), status);
-      document.getElementById(`menu-status-label-${userId}`).textContent = statusNames[status] || 'Offline';
 
       const activities = Array.isArray(data.activities) ? data.activities : [];
       const customActivity = activities.find(a => a.type === 4);
       const bubbleWrap = document.getElementById(`bubble-wrap-${userId}`);
       const bubbleText = document.getElementById(`bubble-text-${userId}`);
-      const menuPreview = document.getElementById(`menu-custom-preview-${userId}`);
 
       let customStatusText = '';
       if (customActivity) {
@@ -905,10 +859,8 @@
       if (customStatusText) {
         bubbleText.textContent = customStatusText;
         bubbleWrap.style.display = 'block';
-        menuPreview.textContent = customStatusText;
       } else {
         bubbleWrap.style.display = 'none';
-        menuPreview.textContent = '';
       }
 
       renderQuoteBox(userId, data.kv && data.kv.bio ? data.kv.bio : '');
@@ -916,7 +868,6 @@
       const game = activities.find(a => a.type === 0) || null;
       const spotify = (data.listening_to_spotify && data.spotify) ? data.spotify : null;
 
-      // Preserve existing Spotify timestamps if same track is already playing to prevent bar reset/jump
       let stableSpotify = null;
       if (spotify) {
         const prev = activeSpotifyState[userId];
