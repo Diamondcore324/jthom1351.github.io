@@ -14,11 +14,7 @@
     html, body {
       width: 100%;
       min-height: 100dvh;
-      background-color: #090b10;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(88, 101, 242, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(255, 255, 255, 0.07) 0%, transparent 50%),
-        linear-gradient(180deg, #090b10 0%, #10131d 100%);
+      background-color: #1e1f22;
       color: #f2f3f5;
       font-family: "gg sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -26,7 +22,7 @@
     .screen-stage {
       width: 100%;
       min-height: 100dvh;
-      padding: 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
     }
@@ -36,38 +32,31 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    /* Collapsible Tab */
+    /* Collapsible Tab (Discord Ash) */
     .profile-tab {
       width: 100%;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.03) 100%);
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow:
-        0 14px 40px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      border-radius: 18px;
+      background-color: #2b2d31;
+      border: 1px solid #3f4147;
+      border-radius: 12px;
       overflow: hidden;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .profile-tab.open {
       flex: 1;
       display: flex;
       flex-direction: column;
-      border-color: rgba(255, 255, 255, 0.24);
     }
 
     .tab-header {
       width: 100%;
-      background: transparent;
+      background-color: #2b2d31;
       border: none;
-      color: #ffffff;
-      padding: 14px 22px;
-      min-height: 68px;
+      color: #f2f3f5;
+      padding: 12px 18px;
+      min-height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -76,39 +65,43 @@
       font-family: inherit;
     }
 
+    .tab-header:hover {
+      background-color: #313338;
+    }
+
     .tab-header-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
     }
 
     .mini-avatar-wrap {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
     }
 
     .mini-avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       background-color: #1e1f22;
     }
 
     .chevron {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       fill: #b5bac1;
-      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      transition: transform 0.25s ease;
       flex-shrink: 0;
     }
 
     .profile-tab.open .chevron {
       transform: rotate(180deg);
-      fill: #ffffff;
+      fill: #f2f3f5;
     }
 
     /* Status Indicators */
@@ -116,10 +109,10 @@
       position: absolute;
       bottom: -1px;
       right: -1px;
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      border: 2.5px solid #141720;
+      border: 2.5px solid #2b2d31;
       background-color: #80848e;
     }
 
@@ -130,7 +123,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 4px solid #1e1f22;
+      border: 4px solid #232428;
       background-color: #80848e;
       display: flex;
       align-items: center;
@@ -144,7 +137,7 @@
       content: "";
       width: 60%;
       height: 3px;
-      background-color: #1e1f22;
+      background-color: #232428;
       border-radius: 2px;
     }
     .status-offline { background-color: #80848e; }
@@ -153,7 +146,7 @@
     .tab-collapse {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      transition: grid-template-rows 0.3s ease;
     }
 
     .profile-tab.open .tab-collapse {
@@ -168,27 +161,26 @@
     }
 
     .tab-content {
-      padding: 4px 22px 22px 22px;
+      padding: 6px 18px 18px 18px;
       display: grid;
-      grid-template-columns: minmax(340px, 430px) 1fr;
-      gap: 20px;
+      grid-template-columns: minmax(340px, 420px) 1fr;
+      gap: 18px;
       align-items: start;
     }
 
     /* Discord Popout Card */
     .discord-popout {
       width: 100%;
-      background-color: #1e1f22;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
+      background-color: #232428;
+      border: 1px solid #3f4147;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
 
     .popout-banner {
       width: 100%;
-      height: 124px;
-      background-color: #2b2d31;
+      height: 120px;
+      background-color: #313338;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -203,7 +195,7 @@
 
     .popout-avatar-row {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       gap: 12px;
       margin-top: -42px;
       position: relative;
@@ -222,14 +214,14 @@
       height: 84px;
       border-radius: 50%;
       object-fit: cover;
-      background-color: #1e1f22;
-      border: 6px solid #1e1f22;
+      background-color: #232428;
+      border: 6px solid #232428;
     }
 
     /* Thought Bubble Custom Status */
     .thought-bubble-wrap {
       position: relative;
-      margin-bottom: 6px;
+      margin-top: 28px;
       max-width: calc(100% - 96px);
     }
 
@@ -237,44 +229,43 @@
       content: "";
       position: absolute;
       left: -8px;
-      bottom: 9px;
-      width: 9px;
-      height: 9px;
+      bottom: 8px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #2b2d31;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid #3f4147;
     }
 
     .thought-bubble-wrap::after {
       content: "";
       position: absolute;
-      left: -14px;
-      bottom: 4px;
-      width: 5px;
-      height: 5px;
+      left: -13px;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
       background: #2b2d31;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid #3f4147;
     }
 
     .thought-bubble {
-      background: #2b2d31;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 7px 12px;
+      background-color: #2b2d31;
+      border: 1px solid #3f4147;
+      border-radius: 12px;
+      padding: 6px 12px;
       font-size: 13px;
       font-weight: 500;
       color: #f2f3f5;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
     .popout-names {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .popout-display-name {
@@ -293,7 +284,7 @@
 
     .popout-username {
       font-size: 13.5px;
-      color: #dbdee1;
+      color: #b5bac1;
     }
 
     .badges-row {
@@ -301,7 +292,7 @@
       align-items: center;
       gap: 5px;
       background-color: #2b2d31;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid #3f4147;
       border-radius: 6px;
       padding: 3px 6px;
     }
@@ -332,8 +323,8 @@
 
     .activity-card {
       background-color: #2b2d31;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
+      border: 1px solid #3f4147;
+      border-radius: 8px;
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -421,23 +412,27 @@
       transition: width 0.25s linear;
     }
 
-    /* Right Panel: Blank Box + Brick Buttons + Quote Box */
+    /* Right Panel */
     .right-panel {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       width: 100%;
     }
 
     .discord-menu-box {
       background-color: #2b2d31;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid #3f4147;
       border-radius: 8px;
+      padding: 10px 14px;
       min-height: 42px;
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      font-size: 13.5px;
+      color: #dbdee1;
     }
 
-    /* Clean Brick Buttons */
+    /* Simple Flat Buttons */
     .bricks-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -448,41 +443,33 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
+      background-color: #2b2d31;
+      color: #f2f3f5;
+      border: 1px solid #3f4147;
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 14px 12px;
-      border-radius: 4px;
-      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 12px;
+      border-radius: 6px;
       cursor: pointer;
       text-align: center;
-      transition: filter 0.12s ease;
     }
 
     .brick-btn:hover {
-      filter: brightness(1.1);
+      background-color: #383a40;
+      border-color: #4e5058;
     }
-
-    .brick-discord { background-color: #5865F2; }
-    .brick-tiktok { background-color: #010101; outline: 1px solid rgba(255, 255, 255, 0.16); }
-    .brick-steam { background-color: #171A21; outline: 1px solid rgba(255, 255, 255, 0.16); }
-    .brick-spotify { background-color: #1DB954; color: #090b10; }
-    .brick-roblox { background-color: #232527; outline: 1px solid rgba(255, 255, 255, 0.16); }
-    .brick-xbox { background-color: #107C10; }
-    .brick-pinterest { background-color: #E60023; }
 
     /* Quote Box */
     .right-quote-box {
-      background-color: #1e1f22;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: #232428;
+      border: 1px solid #3f4147;
       border-radius: 12px;
       padding: 16px 18px;
       font-size: 14px;
       line-height: 1.55;
       color: #dbdee1;
       white-space: pre-line;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     @media (max-width: 900px) {
@@ -531,8 +518,8 @@
                       <img class="card-avatar" id="card-avatar-1448088210667209068" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
                       <span class="card-status-dot" id="card-dot-1448088210667209068"></span>
                     </div>
-                    <div class="thought-bubble-wrap" id="bubble-wrap-1448088210667209068" style="display: none;">
-                      <div class="thought-bubble" id="bubble-text-1448088210667209068"></div>
+                    <div class="thought-bubble-wrap" id="bubble-wrap-1448088210667209068">
+                      <div class="thought-bubble" id="bubble-text-1448088210667209068">Do Not Disturb</div>
                     </div>
                   </div>
 
@@ -550,17 +537,17 @@
                 </div>
               </div>
 
-              <!-- Blank Box + Brick Buttons + Quote -->
+              <!-- Right Panel -->
               <div class="right-panel">
-                <div class="discord-menu-box"></div>
+                <div class="discord-menu-box" id="status-box-1448088210667209068"></div>
 
                 <div class="bricks-grid">
-                  <a href="https://discord.com/users/1448088210667209068" class="brick-btn brick-discord" target="_blank" rel="noopener noreferrer">Discord</a>
-                  <a href="https://www.tiktok.com/@diamond10k3" class="brick-btn brick-tiktok" target="_blank" rel="noopener noreferrer">TikTok</a>
-                  <a href="https://steamcommunity.com/profiles/76561199556592155/" class="brick-btn brick-steam" target="_blank" rel="noopener noreferrer">Steam</a>
-                  <a href="https://open.spotify.com/user/31y5cwc3fd2pccc2uyrrjmj7swry?si=407f5f33c64c4dd8" class="brick-btn brick-spotify" target="_blank" rel="noopener noreferrer">Spotify</a>
-                  <a href="https://www.roblox.com/users/9602674116/profile" class="brick-btn brick-roblox" target="_blank" rel="noopener noreferrer">Roblox</a>
-                  <a href="https://www.xbox.com/play/user/JST20000" class="brick-btn brick-xbox" target="_blank" rel="noopener noreferrer">Xbox</a>
+                  <a href="https://discord.com/users/1448088210667209068" class="brick-btn" target="_blank" rel="noopener noreferrer">Discord</a>
+                  <a href="https://www.tiktok.com/@diamond10k3" class="brick-btn" target="_blank" rel="noopener noreferrer">TikTok</a>
+                  <a href="https://steamcommunity.com/profiles/76561199556592155/" class="brick-btn" target="_blank" rel="noopener noreferrer">Steam</a>
+                  <a href="https://open.spotify.com/user/31y5cwc3fd2pccc2uyrrjmj7swry?si=407f5f33c64c4dd8" class="brick-btn" target="_blank" rel="noopener noreferrer">Spotify</a>
+                  <a href="https://www.roblox.com/users/9602674116/profile" class="brick-btn" target="_blank" rel="noopener noreferrer">Roblox</a>
+                  <a href="https://www.xbox.com/play/user/JST20000" class="brick-btn" target="_blank" rel="noopener noreferrer">Xbox</a>
                 </div>
 
                 <div class="right-quote-box" id="quote-1448088210667209068">"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"</div>
@@ -615,14 +602,14 @@
                 </div>
               </div>
 
-              <!-- Blank Box + Brick Buttons -->
+              <!-- Right Panel -->
               <div class="right-panel">
-                <div class="discord-menu-box"></div>
+                <div class="discord-menu-box" id="status-box-1457651136189304931"></div>
 
                 <div class="bricks-grid">
-                  <a href="https://discord.com/users/1457651136189304931" class="brick-btn brick-discord" target="_blank" rel="noopener noreferrer">Discord</a>
-                  <a href="https://www.roblox.com/users/3108359732/profile" class="brick-btn brick-roblox" target="_blank" rel="noopener noreferrer">Roblox</a>
-                  <a href="https://au.pinterest.com/cheesethend/" class="brick-btn brick-pinterest" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                  <a href="https://discord.com/users/1457651136189304931" class="brick-btn" target="_blank" rel="noopener noreferrer">Discord</a>
+                  <a href="https://www.roblox.com/users/3108359732/profile" class="brick-btn" target="_blank" rel="noopener noreferrer">Roblox</a>
+                  <a href="https://au.pinterest.com/cheesethend/" class="brick-btn" target="_blank" rel="noopener noreferrer">Pinterest</a>
                 </div>
 
                 <div class="right-quote-box" id="quote-1457651136189304931" style="display: none;"></div>
@@ -841,6 +828,13 @@
       }
 
       const status = data.discord_status || 'offline';
+      const statusNames = {
+        online: 'Online',
+        idle: 'Idle',
+        dnd: 'Do Not Disturb',
+        offline: 'Offline'
+      };
+
       applyStatusClass(document.getElementById(`mini-dot-${userId}`), status);
       applyStatusClass(document.getElementById(`card-dot-${userId}`), status);
 
@@ -856,8 +850,10 @@
         customStatusText = `${emojiStr}${statusBody}`.trim();
       }
 
-      if (customStatusText) {
-        bubbleText.textContent = customStatusText;
+      // Show custom status if set, otherwise fall back to readable presence status
+      const bubbleDisplay = customStatusText || (statusNames[status] || '');
+      if (bubbleDisplay) {
+        bubbleText.textContent = bubbleDisplay;
         bubbleWrap.style.display = 'block';
       } else {
         bubbleWrap.style.display = 'none';
