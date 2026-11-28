@@ -23,7 +23,6 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Full-screen container */
     .screen-stage {
       width: 100%;
       min-height: 100dvh;
@@ -43,7 +42,6 @@
       transition: max-width 0.3s ease;
     }
 
-    /* Dynamic sizing based on selected profile's status */
     .accordion-wrapper.status-compact {
       max-width: 500px;
     }
@@ -52,7 +50,6 @@
       max-width: 660px;
     }
 
-    /* Milky Glass Tab */
     .profile-tab {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.035) 100%);
       backdrop-filter: blur(24px) saturate(140%);
@@ -64,6 +61,10 @@
       border-radius: 20px;
       overflow: hidden;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .profile-tab:hover {
+      border-color: rgba(255, 255, 255, 0.24);
     }
 
     .profile-tab.open {
@@ -146,7 +147,6 @@
       fill: #ffffff;
     }
 
-    /* Status dots */
     .status-dot {
       position: absolute;
       bottom: -1px;
@@ -184,7 +184,6 @@
     }
     .status-offline { background-color: #747f8d; }
 
-    /* Accordion Collapse */
     .tab-collapse {
       display: grid;
       grid-template-rows: 0fr;
@@ -206,7 +205,6 @@
       gap: 16px;
     }
 
-    /* Discord Preview Card */
     .discord-profile-card {
       background: rgba(14, 17, 25, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -217,16 +215,16 @@
 
     .profile-banner {
       width: 100%;
-      height: 120px;
-      background: linear-gradient(135deg, #1d2230 0%, #2a3248 100%);
+      height: 132px;
+      background-color: #1c2130;
       background-size: cover;
       background-position: center;
+      background-repeat: no-repeat;
       transition: height 0.25s ease;
     }
 
-    /* Compact banner when offline */
     .discord-profile-card.is-offline .profile-banner {
-      height: 76px;
+      height: 84px;
     }
 
     .profile-body {
@@ -324,7 +322,6 @@
       white-space: pre-line;
     }
 
-    /* Spotify / Game Rich Presence */
     .rich-activity-box {
       margin-top: 12px;
       background: rgba(255, 255, 255, 0.05);
@@ -409,7 +406,6 @@
       transition: width 0.5s linear;
     }
 
-    /* App Buttons Grid */
     .links-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -593,7 +589,7 @@
               <span class="status-dot" id="mini-dot-1457651136189304931"></span>
             </div>
             <div class="tab-title-group">
-              <span class="tab-title" id="tab-title-1457651136189304931">Loading...</span>
+              <span class="tab-title" id="tab-title-1457651136189304931">G7X</span>
               <span class="tab-subtitle" id="tab-sub-1457651136189304931">Syncing Discord status...</span>
             </div>
           </div>
@@ -617,7 +613,7 @@
                     </div>
                   </div>
 
-                  <div class="profile-display-name" id="card-name-1457651136189304931">Loading...</div>
+                  <div class="profile-display-name" id="card-name-1457651136189304931">G7X</div>
                   <div class="profile-username" id="card-user-1457651136189304931">@user</div>
 
                   <div class="profile-bio-box" id="card-bio-1457651136189304931" style="display: none;"></div>
@@ -701,40 +697,86 @@
       return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
+    function applyBannerVisual(userId, bannerUrl, colorHex) {
+      const bannerEl = document.getElementById(`banner-${userId}`);
+      if (!bannerEl) return;
+
+      if (bannerUrl) {
+        const sep = bannerUrl.includes('?') ? '&' : '?';
+        bannerEl.style.backgroundImage = `url('${bannerUrl}${sep}v=${Date.now()}')`;
+        bannerEl.style.backgroundColor = '#1c2130';
+      } else if (colorHex) {
+        bannerEl.style.backgroundImage = 'none';
+        bannerEl.style.backgroundColor = colorHex.startsWith('#') ? colorHex : `#${colorHex}`;
+      } else {
+        bannerEl.style.backgroundImage = 'none';
+        bannerEl.style.backgroundColor = '#1c2130';
+      }
+    }
+
     async function fetchProfileMetadata(userId) {
-      try {
-        const res = await fetch(`https://discordlookup.mesalytic.moe/v1/user/${userId}`);
-        if (!res.ok) return;
-        const data = await res.json();
+      const bust = Date.now();
+      const endpoints = [
+        `https://japi.rest/discord/v1/user/${userId}?t=${bust}`,
+        `https://discordlookup.mesalytic.moe/v1/user/${userId}?t=${bust}`
+      ];
 
-        const displayName = data.global_name || data.username;
-        if (displayName) {
-          document.getElementById(`tab-title-${userId}`).textContent = displayName;
-          document.getElementById(`card-name-${userId}`).textContent = displayName;
-        }
-        if (data.username) {
-          document.getElementById(`card-user-${userId}`).textContent = `@${data.username}`;
-        }
-        if (data.avatar && data.avatar.link) {
-          document.getElementById(`mini-avatar-${userId}`).src = data.avatar.link;
-          document.getElementById(`card-avatar-${userId}`).src = data.avatar.link;
-        }
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const raw = await res.json();
+          const data = raw.data || raw;
 
-        const bannerEl = document.getElementById(`banner-${userId}`);
-        if (data.banner && data.banner.link) {
-          bannerEl.style.backgroundImage = `url('${data.banner.link}?size=800')`;
-        } else if (data.banner && data.banner.color) {
-          bannerEl.style.background = data.banner.color;
-        } else if (data.accent_color) {
-          bannerEl.style.background = `#${data.accent_color.toString(16).padStart(6, '0')}`;
-        }
+          const displayName = data.global_name || data.username;
+          if (displayName) {
+            document.getElementById(`tab-title-${userId}`).textContent = displayName;
+            document.getElementById(`card-name-${userId}`).textContent = displayName;
+          }
+          if (data.username) {
+            document.getElementById(`card-user-${userId}`).textContent = `@${data.username}`;
+          }
 
-        const bioEl = document.getElementById(`card-bio-${userId}`);
-        if (data.bio && data.bio.trim()) {
-          bioEl.textContent = data.bio;
-          bioEl.style.display = 'block';
+          if (data.avatar && data.avatar.link) {
+            document.getElementById(`mini-avatar-${userId}`).src = data.avatar.link;
+            document.getElementById(`card-avatar-${userId}`).src = data.avatar.link;
+          } else if (data.avatar) {
+            const ext = String(data.avatar).startsWith('a_') ? 'gif' : 'png';
+            const cdnAvatar = `https://cdn.discordapp.com/avatars/${userId}/${data.avatar}.${ext}?size=256&v=${bust}`;
+            document.getElementById(`mini-avatar-${userId}`).src = cdnAvatar;
+            document.getElementById(`card-avatar-${userId}`).src = cdnAvatar;
+          }
+
+          // Banner extraction across both response shapes
+          let bannerUrl = '';
+          if (data.banner && typeof data.banner === 'object' && data.banner.link) {
+            bannerUrl = data.banner.link;
+          } else if (typeof data.banner === 'string' && data.banner.trim()) {
+            const ext = data.banner.startsWith('a_') ? 'gif' : 'png';
+            bannerUrl = `https://cdn.discordapp.com/banners/${userId}/${data.banner}.${ext}?size=600`;
+          }
+
+          let colorHex = '';
+          if (data.banner && typeof data.banner === 'object' && data.banner.color) {
+            colorHex = data.banner.color;
+          } else if (typeof data.accent_color === 'number') {
+            colorHex = data.accent_color.toString(16).padStart(6, '0');
+          } else if (typeof data.accent_color === 'string') {
+            colorHex = data.accent_color;
+          }
+
+          applyBannerVisual(userId, bannerUrl, colorHex);
+
+          const bioEl = document.getElementById(`card-bio-${userId}`);
+          if (data.bio && data.bio.trim()) {
+            bioEl.textContent = data.bio;
+            bioEl.style.display = 'block';
+          }
+          break;
+        } catch (e) {
+          // Try next fallback endpoint
         }
-      } catch (e) {}
+      }
     }
 
     function renderPresence(userId, data) {
@@ -875,7 +917,7 @@
     function initSync() {
       USER_IDS.forEach(id => {
         fetchProfileMetadata(id);
-        fetch(`https://api.lanyard.rest/v1/users/${id}`)
+        fetch(`https://api.lanyard.rest/v1/users/${id}?t=${Date.now()}`, { cache: 'no-store' })
           .then(r => r.json())
           .then(json => {
             if (json.success) {
@@ -890,6 +932,11 @@
             document.getElementById(`tab-sub-${id}`).textContent = 'Offline';
           });
       });
+
+      // Re-sync banner/profile metadata every 60 seconds so banner updates appear automatically
+      setInterval(() => {
+        USER_IDS.forEach(id => fetchProfileMetadata(id));
+      }, 60000);
 
       function connectLanyardWS() {
         const ws = new WebSocket('wss://api.lanyard.rest/socket');
@@ -915,6 +962,7 @@
               Object.entries(msg.d).forEach(([id, presence]) => renderPresence(id, presence));
             } else if (msg.t === 'PRESENCE_UPDATE' && msg.d.user_id) {
               renderPresence(msg.d.user_id, msg.d);
+              fetchProfileMetadata(msg.d.user_id);
             }
           }
         };
