@@ -14,7 +14,7 @@
     html, body {
       width: 100%;
       min-height: 100dvh;
-      background-color: #1e1f22;
+      background-color: #111214;
       color: #f2f3f5;
       font-family: "gg sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -35,12 +35,12 @@
       gap: 12px;
     }
 
-    /* Collapsible Tab (Discord Ash) */
+    /* Collapsible Tab */
     .profile-tab {
       width: 100%;
-      background-color: #2b2d31;
-      border: 1px solid #3f4147;
-      border-radius: 12px;
+      background-color: #1e1f22;
+      border: 1px solid #2b2d31;
+      border-radius: 10px;
       overflow: hidden;
     }
 
@@ -52,11 +52,11 @@
 
     .tab-header {
       width: 100%;
-      background-color: #2b2d31;
+      background-color: #1e1f22;
       border: none;
       color: #f2f3f5;
       padding: 12px 18px;
-      min-height: 62px;
+      min-height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -66,7 +66,7 @@
     }
 
     .tab-header:hover {
-      background-color: #313338;
+      background-color: #232428;
     }
 
     .tab-header-left {
@@ -88,7 +88,7 @@
       height: 38px;
       border-radius: 50%;
       object-fit: cover;
-      background-color: #1e1f22;
+      background-color: #111214;
     }
 
     .chevron {
@@ -112,7 +112,7 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      border: 2.5px solid #2b2d31;
+      border: 2.5px solid #1e1f22;
       background-color: #80848e;
     }
 
@@ -120,10 +120,10 @@
       position: absolute;
       bottom: 2px;
       right: 2px;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      border: 4px solid #232428;
+      border: 4px solid #111214;
       background-color: #80848e;
       display: flex;
       align-items: center;
@@ -135,9 +135,9 @@
     .status-dnd { background-color: #f23f43; }
     .status-dnd::after {
       content: "";
-      width: 60%;
-      height: 3px;
-      background-color: #232428;
+      width: 62%;
+      height: 3.5px;
+      background-color: #111214;
       border-radius: 2px;
     }
     .status-offline { background-color: #80848e; }
@@ -161,105 +161,122 @@
     }
 
     .tab-content {
-      padding: 6px 18px 18px 18px;
+      padding: 8px 20px 24px 20px;
       display: grid;
-      grid-template-columns: minmax(340px, 420px) 1fr;
-      gap: 18px;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
       align-items: start;
     }
 
-    /* Discord Popout Card */
+    /* Authentic Discord User Profile Popout (Tall / Real Discord Layout) */
     .discord-popout {
       width: 100%;
-      background-color: #232428;
-      border: 1px solid #3f4147;
-      border-radius: 12px;
+      min-height: 610px;
+      background-color: #111214;
+      border: 1px solid #26272b;
+      border-radius: 16px;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
 
     .popout-banner {
       width: 100%;
-      height: 120px;
-      background-color: #313338;
+      height: 138px;
+      background-color: #232428;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      flex-shrink: 0;
     }
 
     .popout-body {
-      padding: 0 16px 16px 16px;
+      padding: 0 16px 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      flex: 1;
     }
 
     .popout-avatar-row {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: -42px;
+      align-items: flex-end;
+      gap: 10px;
+      margin-top: -46px;
       position: relative;
       z-index: 2;
     }
 
     .card-avatar-wrap {
       position: relative;
-      width: 84px;
-      height: 84px;
+      width: 92px;
+      height: 92px;
       flex-shrink: 0;
     }
 
     .card-avatar {
-      width: 84px;
-      height: 84px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       object-fit: cover;
-      background-color: #232428;
-      border: 6px solid #232428;
+      background-color: #111214;
+      border: 6px solid #111214;
     }
 
-    /* Thought Bubble Custom Status */
+    /* Authentic Discord Custom Status Thought Bubble */
     .thought-bubble-wrap {
       position: relative;
-      margin-top: 28px;
-      max-width: calc(100% - 96px);
+      margin-bottom: 4px;
+      max-width: calc(100% - 104px);
     }
 
     .thought-bubble-wrap::before {
       content: "";
       position: absolute;
       left: -8px;
-      bottom: 8px;
-      width: 8px;
-      height: 8px;
+      bottom: 10px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: #2b2d31;
-      border: 1px solid #3f4147;
+      background-color: #232428;
+      border: 1px solid #313338;
     }
 
     .thought-bubble-wrap::after {
       content: "";
       position: absolute;
-      left: -13px;
-      bottom: 3px;
-      width: 4px;
-      height: 4px;
+      left: -14px;
+      bottom: 4px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: #2b2d31;
-      border: 1px solid #3f4147;
+      background-color: #232428;
+      border: 1px solid #313338;
     }
 
     .thought-bubble {
-      background-color: #2b2d31;
-      border: 1px solid #3f4147;
-      border-radius: 12px;
-      padding: 6px 12px;
+      background-color: #232428;
+      border: 1px solid #313338;
+      border-radius: 16px;
+      padding: 8px 13px;
       font-size: 13px;
       font-weight: 500;
       color: #f2f3f5;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.35;
+      word-break: break-word;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Inner Dark Discord Profile Container */
+    .popout-inner-card {
+      background-color: #1a1b1e;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
     }
 
     .popout-names {
@@ -272,27 +289,28 @@
       font-size: 20px;
       font-weight: 700;
       color: #f2f3f5;
-      line-height: 1.2;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
     }
 
     .popout-identity-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .popout-username {
-      font-size: 13.5px;
-      color: #b5bac1;
+      font-size: 14px;
+      font-weight: 500;
+      color: #dbdee1;
     }
 
     .badges-row {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background-color: #2b2d31;
-      border: 1px solid #3f4147;
+      gap: 4px;
+      background-color: #111214;
       border-radius: 6px;
       padding: 3px 6px;
     }
@@ -314,16 +332,60 @@
       display: block;
     }
 
+    .popout-divider {
+      height: 1px;
+      width: 100%;
+      background-color: #2b2d31;
+    }
+
+    /* Real Discord About Me & Member Since Sections */
+    .discord-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .discord-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #b5bac1;
+    }
+
+    .discord-bio-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #dbdee1;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .discord-member-since {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #dbdee1;
+    }
+
+    .discord-logo-mini {
+      width: 16px;
+      height: 16px;
+      fill: #b5bac1;
+      flex-shrink: 0;
+    }
+
     /* Stacked Live Activities */
     .discord-stack {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-top: auto;
     }
 
     .activity-card {
-      background-color: #2b2d31;
-      border: 1px solid #3f4147;
+      background-color: #232428;
       border-radius: 8px;
       padding: 12px;
       display: flex;
@@ -347,11 +409,11 @@
     }
 
     .activity-img {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       border-radius: 8px;
       object-fit: cover;
-      background: #1e1f22;
+      background: #111214;
       flex-shrink: 0;
     }
 
@@ -400,7 +462,7 @@
     .spotify-track {
       flex: 1;
       height: 4px;
-      background: #4e5058;
+      background: #3f4147;
       border-radius: 99px;
       overflow: hidden;
     }
@@ -422,17 +484,12 @@
 
     .discord-menu-box {
       background-color: #2b2d31;
-      border: 1px solid #3f4147;
+      border: 1px solid #35373c;
       border-radius: 8px;
-      padding: 10px 14px;
       min-height: 42px;
-      display: flex;
-      align-items: center;
-      font-size: 13.5px;
-      color: #dbdee1;
     }
 
-    /* Simple Flat Buttons */
+    /* Simple Buttons */
     .bricks-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -445,7 +502,7 @@
       justify-content: center;
       background-color: #2b2d31;
       color: #f2f3f5;
-      border: 1px solid #3f4147;
+      border: 1px solid #35373c;
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 600;
@@ -456,14 +513,13 @@
     }
 
     .brick-btn:hover {
-      background-color: #383a40;
-      border-color: #4e5058;
+      background-color: #35373c;
     }
 
     /* Quote Box */
     .right-quote-box {
-      background-color: #232428;
-      border: 1px solid #3f4147;
+      background-color: #1a1b1e;
+      border: 1px solid #2b2d31;
       border-radius: 12px;
       padding: 16px 18px;
       font-size: 14px;
@@ -518,28 +574,45 @@
                       <img class="card-avatar" id="card-avatar-1448088210667209068" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
                       <span class="card-status-dot" id="card-dot-1448088210667209068"></span>
                     </div>
-                    <div class="thought-bubble-wrap" id="bubble-wrap-1448088210667209068">
-                      <div class="thought-bubble" id="bubble-text-1448088210667209068">Do Not Disturb</div>
+                    <div class="thought-bubble-wrap" id="bubble-wrap-1448088210667209068" style="display: none;">
+                      <div class="thought-bubble" id="bubble-text-1448088210667209068"></div>
                     </div>
                   </div>
 
-                  <div class="popout-names">
-                    <span class="popout-display-name" id="card-name-1448088210667209068">Diamond</span>
-                    <div class="popout-identity-row">
-                      <span class="popout-username" id="card-user-1448088210667209068">@jthom1</span>
-                      <div class="badges-row" id="badges-1448088210667209068" style="display: none;"></div>
+                  <div class="popout-inner-card">
+                    <div class="popout-names">
+                      <span class="popout-display-name" id="card-name-1448088210667209068">Diamond</span>
+                      <div class="popout-identity-row">
+                        <span class="popout-username" id="card-user-1448088210667209068">jthom1</span>
+                        <div class="badges-row" id="badges-1448088210667209068" style="display: none;"></div>
+                      </div>
                     </div>
-                  </div>
 
-                  <div class="discord-stack">
-                    <div id="card-activity-1448088210667209068" style="display: none;"></div>
+                    <div class="popout-divider"></div>
+
+                    <div class="discord-section" id="about-section-1448088210667209068" style="display: none;">
+                      <span class="discord-section-label">About Me</span>
+                      <div class="discord-bio-text" id="card-bio-1448088210667209068"></div>
+                    </div>
+
+                    <div class="discord-section">
+                      <span class="discord-section-label">Member Since</span>
+                      <div class="discord-member-since">
+                        <svg class="discord-logo-mini" viewBox="0 0 24 24"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>
+                        <span id="member-since-1448088210667209068"></span>
+                      </div>
+                    </div>
+
+                    <div class="discord-stack">
+                      <div id="card-activity-1448088210667209068" style="display: none;"></div>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <!-- Right Panel -->
               <div class="right-panel">
-                <div class="discord-menu-box" id="status-box-1448088210667209068"></div>
+                <div class="discord-menu-box"></div>
 
                 <div class="bricks-grid">
                   <a href="https://discord.com/users/1448088210667209068" class="brick-btn" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -588,23 +661,40 @@
                     </div>
                   </div>
 
-                  <div class="popout-names">
-                    <span class="popout-display-name" id="card-name-1457651136189304931">G7X</span>
-                    <div class="popout-identity-row">
-                      <span class="popout-username" id="card-user-1457651136189304931">@user</span>
-                      <div class="badges-row" id="badges-1457651136189304931" style="display: none;"></div>
+                  <div class="popout-inner-card">
+                    <div class="popout-names">
+                      <span class="popout-display-name" id="card-name-1457651136189304931">G7X</span>
+                      <div class="popout-identity-row">
+                        <span class="popout-username" id="card-user-1457651136189304931">user</span>
+                        <div class="badges-row" id="badges-1457651136189304931" style="display: none;"></div>
+                      </div>
                     </div>
-                  </div>
 
-                  <div class="discord-stack">
-                    <div id="card-activity-1457651136189304931" style="display: none;"></div>
+                    <div class="popout-divider"></div>
+
+                    <div class="discord-section" id="about-section-1457651136189304931" style="display: none;">
+                      <span class="discord-section-label">About Me</span>
+                      <div class="discord-bio-text" id="card-bio-1457651136189304931"></div>
+                    </div>
+
+                    <div class="discord-section">
+                      <span class="discord-section-label">Member Since</span>
+                      <div class="discord-member-since">
+                        <svg class="discord-logo-mini" viewBox="0 0 24 24"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>
+                        <span id="member-since-1457651136189304931"></span>
+                      </div>
+                    </div>
+
+                    <div class="discord-stack">
+                      <div id="card-activity-1457651136189304931" style="display: none;"></div>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <!-- Right Panel -->
               <div class="right-panel">
-                <div class="discord-menu-box" id="status-box-1457651136189304931"></div>
+                <div class="discord-menu-box"></div>
 
                 <div class="bricks-grid">
                   <a href="https://discord.com/users/1457651136189304931" class="brick-btn" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -631,6 +721,7 @@
 
     const activityTimers = {};
     const activeSpotifyState = {};
+    const profileBios = {};
     let lastPresenceSeq = 0;
 
     const DISCORD_FLAGS = [
@@ -647,6 +738,18 @@
       { bit: 1 << 18, label: 'Moderator Programs Alumni', icon: '⚖️' },
       { bit: 1 << 22, label: 'Active Developer', icon: '⚡' }
     ];
+
+    // Decode exact Discord account creation date from Snowflake ID
+    function getDiscordMemberSince(snowflake) {
+      const DISCORD_EPOCH = 1420070400000n;
+      const timestampMs = Number((BigInt(snowflake) >> 22n) + DISCORD_EPOCH);
+      const date = new Date(timestampMs);
+      return date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
 
     function toggleTab(tabId) {
       const target = document.getElementById(tabId);
@@ -684,10 +787,28 @@
       }
     }
 
-    function renderQuoteBox(userId, bioText) {
+    function setDiscordBio(userId, bioText) {
+      if (bioText !== undefined && bioText !== null) {
+        profileBios[userId] = String(bioText).trim();
+      }
+      const currentBio = profileBios[userId] || '';
+      const aboutSection = document.getElementById(`about-section-${userId}`);
+      const bioEl = document.getElementById(`card-bio-${userId}`);
+      if (aboutSection && bioEl) {
+        if (currentBio) {
+          bioEl.textContent = currentBio;
+          aboutSection.style.display = 'flex';
+        } else {
+          bioEl.textContent = '';
+          aboutSection.style.display = 'none';
+        }
+      }
+    }
+
+    function renderQuoteBox(userId) {
       const quoteEl = document.getElementById(`quote-${userId}`);
       if (!quoteEl) return;
-      const finalText = PINNED_QUOTES[userId] || (bioText ? String(bioText).trim() : '');
+      const finalText = PINNED_QUOTES[userId] || '';
       if (finalText) {
         quoteEl.textContent = finalText;
         quoteEl.style.display = 'block';
@@ -738,7 +859,11 @@
     }
 
     async function fetchProfileMetadata(userId) {
-      renderQuoteBox(userId, '');
+      const memberEl = document.getElementById(`member-since-${userId}`);
+      if (memberEl) {
+        memberEl.textContent = getDiscordMemberSince(userId);
+      }
+      renderQuoteBox(userId);
 
       const bust = Date.now();
       const endpoints = [
@@ -758,7 +883,7 @@
             document.getElementById(`card-name-${userId}`).textContent = displayName;
           }
           if (data.username) {
-            document.getElementById(`card-user-${userId}`).textContent = `@${data.username}`;
+            document.getElementById(`card-user-${userId}`).textContent = data.username;
           }
 
           if (data.banner && typeof data.banner === 'object' && data.banner.link) {
@@ -770,8 +895,8 @@
             setBannerImage(userId, data.banner_url);
           }
 
-          if (data.bio) {
-            renderQuoteBox(userId, data.bio);
+          if (data.bio !== undefined) {
+            setDiscordBio(userId, data.bio);
           }
 
           renderBadges(userId, data);
@@ -813,7 +938,7 @@
       if (user) {
         const displayName = user.global_name || user.username;
         document.getElementById(`card-name-${userId}`).textContent = displayName;
-        document.getElementById(`card-user-${userId}`).textContent = `@${user.username}`;
+        document.getElementById(`card-user-${userId}`).textContent = user.username;
 
         if (user.avatar) {
           const ext = user.avatar.startsWith('a_') ? 'gif' : 'png';
@@ -828,40 +953,34 @@
       }
 
       const status = data.discord_status || 'offline';
-      const statusNames = {
-        online: 'Online',
-        idle: 'Idle',
-        dnd: 'Do Not Disturb',
-        offline: 'Offline'
-      };
-
       applyStatusClass(document.getElementById(`mini-dot-${userId}`), status);
       applyStatusClass(document.getElementById(`card-dot-${userId}`), status);
 
+      // Extract custom status text (type === 4) cleanly from activities
       const activities = Array.isArray(data.activities) ? data.activities : [];
-      const customActivity = activities.find(a => a.type === 4);
+      const customActivity = activities.find(a => Number(a.type) === 4 || a.id === 'custom');
       const bubbleWrap = document.getElementById(`bubble-wrap-${userId}`);
       const bubbleText = document.getElementById(`bubble-text-${userId}`);
 
       let customStatusText = '';
       if (customActivity) {
         const emojiStr = customActivity.emoji && customActivity.emoji.name ? `${customActivity.emoji.name} ` : '';
-        const statusBody = customActivity.state || customActivity.name || '';
+        const statusBody = customActivity.state || (customActivity.name && customActivity.name !== 'Custom Status' ? customActivity.name : '');
         customStatusText = `${emojiStr}${statusBody}`.trim();
       }
 
-      // Show custom status if set, otherwise fall back to readable presence status
-      const bubbleDisplay = customStatusText || (statusNames[status] || '');
-      if (bubbleDisplay) {
-        bubbleText.textContent = bubbleDisplay;
+      if (customStatusText) {
+        bubbleText.textContent = customStatusText;
         bubbleWrap.style.display = 'block';
       } else {
         bubbleWrap.style.display = 'none';
       }
 
-      renderQuoteBox(userId, data.kv && data.kv.bio ? data.kv.bio : '');
+      if (data.kv && data.kv.bio) {
+        setDiscordBio(userId, data.kv.bio);
+      }
 
-      const game = activities.find(a => a.type === 0) || null;
+      const game = activities.find(a => Number(a.type) === 0) || null;
       const spotify = (data.listening_to_spotify && data.spotify) ? data.spotify : null;
 
       let stableSpotify = null;
