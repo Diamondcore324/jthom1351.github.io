@@ -39,7 +39,7 @@
       gap: 14px;
     }
 
-    /* Milky Glass Collapsible Tab */
+    /* Collapsible Tab */
     .profile-tab {
       width: 100%;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.03) 100%);
@@ -133,7 +133,7 @@
       fill: #ffffff;
     }
 
-    /* Status Badges */
+    /* Status Indicators */
     .status-dot {
       position: absolute;
       bottom: -1px;
@@ -192,12 +192,12 @@
     .tab-content {
       padding: 4px 22px 22px 22px;
       display: grid;
-      grid-template-columns: minmax(340px, 440px) 1fr;
+      grid-template-columns: minmax(340px, 430px) 1fr;
       gap: 20px;
       align-items: start;
     }
 
-    /* Authentic Discord Profile Popout Card */
+    /* Discord Popout View */
     .discord-popout {
       width: 100%;
       background-color: #1e1f22;
@@ -209,11 +209,33 @@
 
     .popout-banner {
       width: 100%;
-      height: 120px;
+      height: 124px;
       background-color: #2b2d31;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      position: relative;
+    }
+
+    .banner-edit-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(17, 18, 20, 0.78);
+      color: #dbdee1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.75;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .banner-edit-btn:hover {
+      opacity: 1;
+      background: rgba(30, 31, 34, 0.95);
     }
 
     .popout-body {
@@ -306,77 +328,18 @@
       line-height: 1.2;
     }
 
-    .popout-username-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .popout-username {
       font-size: 13.5px;
       color: #dbdee1;
     }
 
-    .popout-bio {
-      font-size: 13px;
-      line-height: 1.38;
-      color: #dbdee1;
-      white-space: pre-line;
-    }
-
-    /* Stacked Discord Modules */
+    /* Stacked Live Activities */
     .discord-stack {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .discord-module {
-      background-color: #2b2d31;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .module-row-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .module-row-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #f2f3f5;
-    }
-
-    .module-thumbs {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .module-thumb {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: #1e1f22;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      font-weight: 700;
-      color: #dbdee1;
-      overflow: hidden;
-      text-decoration: none;
-    }
-
-    .module-thumb-more {
-      padding: 0 6px;
-      width: auto;
-      background: #111214;
-      color: #b5bac1;
-    }
-
-    /* Stacked Activity Card (Playing / Spotify) */
     .activity-card {
       background-color: #2b2d31;
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -468,7 +431,7 @@
       transition: width 0.5s linear;
     }
 
-    /* Discord-style Menu & Social App Buttons Panel */
+    /* Right Panel: Status Row + Social Buttons */
     .right-panel {
       display: flex;
       flex-direction: column;
@@ -578,7 +541,7 @@
   <div class="screen-stage">
     <div class="accordion-wrapper">
 
-      <!-- TAB 1: DIAMOND (1448088210667209068) -->
+      <!-- TAB 1: 1448088210667209068 -->
       <div class="profile-tab open" id="tab-1448088210667209068">
         <button class="tab-header" onclick="toggleTab('tab-1448088210667209068')">
           <div class="tab-header-left">
@@ -598,9 +561,11 @@
           <div class="tab-inner">
             <div class="tab-content">
 
-              <!-- Left: Discord Popout Card -->
+              <!-- Discord Popout Card -->
               <div class="discord-popout">
-                <div class="popout-banner" id="banner-1448088210667209068"></div>
+                <div class="popout-banner" id="banner-1448088210667209068">
+                  <button class="banner-edit-btn" onclick="setCustomBanner('1448088210667209068')">Banner</button>
+                </div>
                 <div class="popout-body">
                   <div class="popout-avatar-row">
                     <div class="card-avatar-wrap">
@@ -614,46 +579,16 @@
 
                   <div class="popout-names">
                     <span class="popout-display-name" id="card-name-1448088210667209068">Diamond</span>
-                    <div class="popout-username-row">
-                      <span id="card-user-1448088210667209068">@jthom1</span>
-                    </div>
+                    <span class="popout-username" id="card-user-1448088210667209068">@jthom1</span>
                   </div>
 
-                  <div class="popout-bio" id="card-bio-1448088210667209068" style="display: none;"></div>
-
-                  <!-- Stacked Modules -->
                   <div class="discord-stack">
-                    <!-- Game Collection Module -->
-                    <div class="discord-module">
-                      <div class="module-row-header">
-                        <span class="module-row-title">Game Collection</span>
-                        <div class="module-thumbs">
-                          <span class="module-thumb">RBLX</span>
-                          <span class="module-thumb">BO7</span>
-                          <span class="module-thumb">VR</span>
-                          <span class="module-thumb module-thumb-more">+9</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- GitHub Repositories Module -->
-                    <div class="discord-module">
-                      <div class="module-row-header">
-                        <span class="module-row-title">GitHub Repositories</span>
-                        <div class="module-thumbs" id="gh-repos-1448088210667209068">
-                          <a href="https://github.com/Diamondcore324" target="_blank" rel="noopener noreferrer" class="module-thumb">HTML</a>
-                          <a href="https://github.com/Diamondcore324" target="_blank" rel="noopener noreferrer" class="module-thumb">GH</a>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Live Stacked Presence (Playing / Spotify) -->
                     <div id="card-activity-1448088210667209068" style="display: none;"></div>
                   </div>
                 </div>
               </div>
 
-              <!-- Right: Status Menu & App Links -->
+              <!-- Status Row & Social Links -->
               <div class="right-panel">
                 <div class="discord-menu-box">
                   <div class="discord-menu-item">
@@ -661,12 +596,7 @@
                       <span class="menu-status-mini" id="menu-dot-1448088210667209068"></span>
                       <span id="menu-status-label-1448088210667209068">Offline</span>
                     </div>
-                    <span>›</span>
-                  </div>
-                  <div class="discord-menu-item">
-                    <div class="menu-left">
-                      <span>ID: 1448088210667209068</span>
-                    </div>
+                    <span id="menu-custom-preview-1448088210667209068"></span>
                   </div>
                 </div>
 
@@ -708,7 +638,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: OTHER PERSON (1457651136189304931) -->
+      <!-- TAB 2: 1457651136189304931 -->
       <div class="profile-tab" id="tab-1457651136189304931">
         <button class="tab-header" onclick="toggleTab('tab-1457651136189304931')">
           <div class="tab-header-left">
@@ -728,9 +658,11 @@
           <div class="tab-inner">
             <div class="tab-content">
 
-              <!-- Left: Discord Popout Card -->
+              <!-- Discord Popout Card -->
               <div class="discord-popout">
-                <div class="popout-banner" id="banner-1457651136189304931"></div>
+                <div class="popout-banner" id="banner-1457651136189304931">
+                  <button class="banner-edit-btn" onclick="setCustomBanner('1457651136189304931')">Banner</button>
+                </div>
                 <div class="popout-body">
                   <div class="popout-avatar-row">
                     <div class="card-avatar-wrap">
@@ -744,12 +676,8 @@
 
                   <div class="popout-names">
                     <span class="popout-display-name" id="card-name-1457651136189304931">G7X</span>
-                    <div class="popout-username-row">
-                      <span id="card-user-1457651136189304931">@user</span>
-                    </div>
+                    <span class="popout-username" id="card-user-1457651136189304931">@user</span>
                   </div>
-
-                  <div class="popout-bio" id="card-bio-1457651136189304931" style="display: none;"></div>
 
                   <div class="discord-stack">
                     <div id="card-activity-1457651136189304931" style="display: none;"></div>
@@ -757,7 +685,7 @@
                 </div>
               </div>
 
-              <!-- Right: Status Menu & App Links -->
+              <!-- Status Row & Social Links -->
               <div class="right-panel">
                 <div class="discord-menu-box">
                   <div class="discord-menu-item">
@@ -765,12 +693,7 @@
                       <span class="menu-status-mini" id="menu-dot-1457651136189304931"></span>
                       <span id="menu-status-label-1457651136189304931">Offline</span>
                     </div>
-                    <span>›</span>
-                  </div>
-                  <div class="discord-menu-item">
-                    <div class="menu-left">
-                      <span>ID: 1457651136189304931</span>
-                    </div>
+                    <span id="menu-custom-preview-1457651136189304931"></span>
                   </div>
                 </div>
 
@@ -830,40 +753,34 @@
       return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
-    function applyBannerVisual(userId, bannerUrl, colorHex) {
+    function setBannerImage(userId, url) {
       const bannerEl = document.getElementById(`banner-${userId}`);
       if (!bannerEl) return;
-
-      if (bannerUrl) {
-        const sep = bannerUrl.includes('?') ? '&' : '?';
-        bannerEl.style.backgroundImage = `url('${bannerUrl}${sep}v=${Date.now()}')`;
-        bannerEl.style.backgroundColor = '#2b2d31';
-      } else if (colorHex) {
-        bannerEl.style.backgroundImage = 'none';
-        bannerEl.style.backgroundColor = colorHex.startsWith('#') ? colorHex : `#${colorHex}`;
+      if (url && url.trim()) {
+        bannerEl.style.backgroundImage = `url("${url.trim()}")`;
       } else {
-        bannerEl.style.backgroundImage = 'none';
-        bannerEl.style.backgroundColor = '#2b2d31';
+        bannerEl.style.backgroundImage = '';
       }
     }
 
-    async function loadGitHubRepos() {
-      const container = document.getElementById('gh-repos-1448088210667209068');
-      if (!container) return;
-      try {
-        const res = await fetch('https://api.github.com/users/Diamondcore324/repos?sort=updated&per_page=3');
-        if (!res.ok) return;
-        const repos = await res.json();
-        if (Array.isArray(repos) && repos.length > 0) {
-          container.innerHTML = repos.map(repo => {
-            const tag = (repo.language || repo.name.slice(0, 3)).toUpperCase().slice(0, 5);
-            return `<a href="${repo.html_url}" title="${repo.name}" target="_blank" rel="noopener noreferrer" class="module-thumb">${tag}</a>`;
-          }).join('') + `<a href="https://github.com/Diamondcore324?tab=repositories" target="_blank" rel="noopener noreferrer" class="module-thumb module-thumb-more">GH</a>`;
-        }
-      } catch (e) {}
+    function setCustomBanner(userId) {
+      const current = localStorage.getItem(`discord_banner_${userId}`) || '';
+      const next = prompt('Paste a direct banner image URL (or leave blank to clear):', current);
+      if (next === null) return;
+      if (next.trim()) {
+        localStorage.setItem(`discord_banner_${userId}`, next.trim());
+      } else {
+        localStorage.removeItem(`discord_banner_${userId}`);
+      }
+      setBannerImage(userId, next.trim());
     }
 
     async function fetchProfileMetadata(userId) {
+      const savedBanner = localStorage.getItem(`discord_banner_${userId}`);
+      if (savedBanner) {
+        setBannerImage(userId, savedBanner);
+      }
+
       const bust = Date.now();
       const endpoints = [
         `https://japi.rest/discord/v1/user/${userId}?t=${bust}`,
@@ -886,39 +803,15 @@
             document.getElementById(`card-user-${userId}`).textContent = `@${data.username}`;
           }
 
-          if (data.avatar && data.avatar.link) {
-            document.getElementById(`mini-avatar-${userId}`).src = data.avatar.link;
-            document.getElementById(`card-avatar-${userId}`).src = data.avatar.link;
-          } else if (data.avatar) {
-            const ext = String(data.avatar).startsWith('a_') ? 'gif' : 'png';
-            const cdnAvatar = `https://cdn.discordapp.com/avatars/${userId}/${data.avatar}.${ext}?size=256&v=${bust}`;
-            document.getElementById(`mini-avatar-${userId}`).src = cdnAvatar;
-            document.getElementById(`card-avatar-${userId}`).src = cdnAvatar;
-          }
-
-          let bannerUrl = '';
-          if (data.banner && typeof data.banner === 'object' && data.banner.link) {
-            bannerUrl = data.banner.link;
-          } else if (typeof data.banner === 'string' && data.banner.trim()) {
-            const ext = data.banner.startsWith('a_') ? 'gif' : 'png';
-            bannerUrl = `https://cdn.discordapp.com/banners/${userId}/${data.banner}.${ext}?size=800`;
-          }
-
-          let colorHex = '';
-          if (data.banner && typeof data.banner === 'object' && data.banner.color) {
-            colorHex = data.banner.color;
-          } else if (typeof data.accent_color === 'number') {
-            colorHex = data.accent_color.toString(16).padStart(6, '0');
-          } else if (typeof data.accent_color === 'string') {
-            colorHex = data.accent_color;
-          }
-
-          applyBannerVisual(userId, bannerUrl, colorHex);
-
-          const bioEl = document.getElementById(`card-bio-${userId}`);
-          if (data.bio && data.bio.trim()) {
-            bioEl.textContent = data.bio;
-            bioEl.style.display = 'block';
+          if (!savedBanner) {
+            if (data.banner && typeof data.banner === 'object' && data.banner.link) {
+              setBannerImage(userId, data.banner.link);
+            } else if (typeof data.banner === 'string' && data.banner.trim()) {
+              const ext = data.banner.startsWith('a_') ? 'gif' : 'png';
+              setBannerImage(userId, `https://cdn.discordapp.com/banners/${userId}/${data.banner}.${ext}?size=1024`);
+            } else if (data.banner_url) {
+              setBannerImage(userId, data.banner_url);
+            }
           }
           break;
         } catch (e) {}
@@ -956,11 +849,12 @@
       applyStatusClass(document.getElementById(`menu-dot-${userId}`), status);
       document.getElementById(`menu-status-label-${userId}`).textContent = statusNames[status] || 'Offline';
 
-      const activities = data.activities || [];
+      const activities = Array.isArray(data.activities) ? data.activities : [];
       const customActivity = activities.find(a => a.type === 4);
       const bubbleWrap = document.getElementById(`bubble-wrap-${userId}`);
       const bubbleText = document.getElementById(`bubble-text-${userId}`);
       const tabSub = document.getElementById(`tab-sub-${userId}`);
+      const menuPreview = document.getElementById(`menu-custom-preview-${userId}`);
 
       let customStatusText = '';
       if (customActivity) {
@@ -973,15 +867,11 @@
         bubbleText.textContent = customStatusText;
         bubbleWrap.style.display = 'block';
         tabSub.textContent = customStatusText;
+        menuPreview.textContent = customStatusText;
       } else {
         bubbleWrap.style.display = 'none';
         tabSub.textContent = statusNames[status] || 'Offline';
-      }
-
-      if (data.kv && data.kv.bio) {
-        const bioEl = document.getElementById(`card-bio-${userId}`);
-        bioEl.textContent = data.kv.bio;
-        bioEl.style.display = 'block';
+        menuPreview.textContent = '';
       }
 
       if (activityTimers[userId]) {
@@ -991,8 +881,6 @@
 
       const activityBox = document.getElementById(`card-activity-${userId}`);
       const game = activities.find(a => a.type === 0);
-
-      // Stack both Game & Spotify if both are active, or show whichever is active
       const cardsHtml = [];
 
       if (game) {
@@ -1078,28 +966,27 @@
       }
     }
 
-    function initSync() {
-      loadGitHubRepos();
-
+    function pollRestPresence() {
       USER_IDS.forEach(id => {
-        fetchProfileMetadata(id);
         fetch(`https://api.lanyard.rest/v1/users/${id}?t=${Date.now()}`, { cache: 'no-store' })
           .then(r => r.json())
           .then(json => {
-            if (json.success) {
+            if (json && json.success && json.data) {
               renderPresence(id, json.data);
-            } else {
-              document.getElementById(`tab-sub-${id}`).textContent = 'Offline';
             }
           })
-          .catch(() => {
-            document.getElementById(`tab-sub-${id}`).textContent = 'Offline';
-          });
+          .catch(() => {});
       });
+    }
 
+    function initSync() {
+      USER_IDS.forEach(id => fetchProfileMetadata(id));
+      pollRestPresence();
+
+      // Poll every 10s as a reliable backup alongside WebSocket
+      setInterval(pollRestPresence, 10000);
       setInterval(() => {
         USER_IDS.forEach(id => fetchProfileMetadata(id));
-        loadGitHubRepos();
       }, 60000);
 
       function connectLanyardWS() {
@@ -1124,16 +1011,15 @@
           if (msg.op === 0) {
             if (msg.t === 'INIT_STATE') {
               Object.entries(msg.d).forEach(([id, presence]) => renderPresence(id, presence));
-            } else if (msg.t === 'PRESENCE_UPDATE' && msg.d.user_id) {
+            } else if (msg.t === 'PRESENCE_UPDATE' && msg.d && msg.d.user_id) {
               renderPresence(msg.d.user_id, msg.d);
-              fetchProfileMetadata(msg.d.user_id);
             }
           }
         };
 
         ws.onclose = () => {
           clearInterval(heartbeat);
-          setTimeout(connectLanyardWS, 5000);
+          setTimeout(connectLanyardWS, 3000);
         };
       }
 
