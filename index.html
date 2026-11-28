@@ -323,17 +323,6 @@
       display: block;
     }
 
-    .popout-bio {
-      font-size: 13px;
-      line-height: 1.45;
-      color: #dbdee1;
-      white-space: pre-line;
-      background-color: #2b2d31;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
     /* Stacked Live Activities */
     .discord-stack {
       display: flex;
@@ -429,10 +418,10 @@
       height: 100%;
       background: #f2f3f5;
       width: 0%;
-      transition: width 0.5s linear;
+      transition: width 0.25s linear;
     }
 
-    /* Right Panel: Status Row + Brick Buttons */
+    /* Right Panel: Status Row + Brick Buttons + Quote Box */
     .right-panel {
       display: flex;
       flex-direction: column;
@@ -503,6 +492,19 @@
     .brick-xbox { background-color: #107C10; }
     .brick-pinterest { background-color: #E60023; }
 
+    /* Quote Box Where Arrow Points */
+    .right-quote-box {
+      background-color: #1e1f22;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #dbdee1;
+      white-space: pre-line;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
     @media (max-width: 900px) {
       .tab-content {
         grid-template-columns: 1fr;
@@ -562,15 +564,13 @@
                     </div>
                   </div>
 
-                  <div class="popout-bio" id="card-bio-1448088210667209068">"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"</div>
-
                   <div class="discord-stack">
                     <div id="card-activity-1448088210667209068" style="display: none;"></div>
                   </div>
                 </div>
               </div>
 
-              <!-- Status Row & Brick Buttons -->
+              <!-- Status Row + Brick Buttons + Quote Where Arrow Points -->
               <div class="right-panel">
                 <div class="discord-menu-box">
                   <div class="discord-menu-item">
@@ -590,6 +590,8 @@
                   <a href="https://www.roblox.com/users/9602674116/profile" class="brick-btn brick-roblox" target="_blank" rel="noopener noreferrer">Roblox</a>
                   <a href="https://www.xbox.com/play/user/JST20000" class="brick-btn brick-xbox" target="_blank" rel="noopener noreferrer">Xbox</a>
                 </div>
+
+                <div class="right-quote-box" id="quote-1448088210667209068">"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"</div>
               </div>
 
             </div>
@@ -635,15 +637,13 @@
                     </div>
                   </div>
 
-                  <div class="popout-bio" id="card-bio-1457651136189304931" style="display: none;"></div>
-
                   <div class="discord-stack">
                     <div id="card-activity-1457651136189304931" style="display: none;"></div>
                   </div>
                 </div>
               </div>
 
-              <!-- Status Row & Brick Buttons -->
+              <!-- Status Row + Brick Buttons -->
               <div class="right-panel">
                 <div class="discord-menu-box">
                   <div class="discord-menu-item">
@@ -660,6 +660,8 @@
                   <a href="https://www.roblox.com/users/3108359732/profile" class="brick-btn brick-roblox" target="_blank" rel="noopener noreferrer">Roblox</a>
                   <a href="https://au.pinterest.com/cheesethend/" class="brick-btn brick-pinterest" target="_blank" rel="noopener noreferrer">Pinterest</a>
                 </div>
+
+                <div class="right-quote-box" id="quote-1457651136189304931" style="display: none;"></div>
               </div>
 
             </div>
@@ -672,10 +674,13 @@
 
   <script>
     const USER_IDS = ['1448088210667209068', '1457651136189304931'];
-    const PINNED_BIOS = {
+    const PINNED_QUOTES = {
       '1448088210667209068': `"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"`
     };
+
     const activityTimers = {};
+    const activeSpotifyState = {};
+    let lastPresenceSeq = 0;
 
     const DISCORD_FLAGS = [
       { bit: 1 << 0, label: 'Discord Staff', icon: '🛡️' },
@@ -728,16 +733,16 @@
       }
     }
 
-    function renderBio(userId, bioText) {
-      const bioEl = document.getElementById(`card-bio-${userId}`);
-      if (!bioEl) return;
-      const finalBio = PINNED_BIOS[userId] || (bioText ? String(bioText).trim() : '');
-      if (finalBio) {
-        bioEl.textContent = finalBio;
-        bioEl.style.display = 'block';
+    function renderQuoteBox(userId, bioText) {
+      const quoteEl = document.getElementById(`quote-${userId}`);
+      if (!quoteEl) return;
+      const finalText = PINNED_QUOTES[userId] || (bioText ? String(bioText).trim() : '');
+      if (finalText) {
+        quoteEl.textContent = finalText;
+        quoteEl.style.display = 'block';
       } else {
-        bioEl.textContent = '';
-        bioEl.style.display = 'none';
+        quoteEl.textContent = '';
+        quoteEl.style.display = 'none';
       }
     }
 
@@ -782,7 +787,7 @@
     }
 
     async function fetchProfileMetadata(userId) {
-      renderBio(userId, '');
+      renderQuoteBox(userId, '');
 
       const bust = Date.now();
       const endpoints = [
@@ -815,7 +820,7 @@
           }
 
           if (data.bio) {
-            renderBio(userId, data.bio);
+            renderQuoteBox(userId, data.bio);
           }
 
           renderBadges(userId, data);
@@ -824,8 +829,34 @@
       }
     }
 
-    function renderPresence(userId, data) {
+    function updateActivityClock(userId, game, spotify) {
+      if (game && game.timestamps && game.timestamps.start) {
+        const gEl = document.getElementById(`game-timer-${userId}`);
+        if (gEl) {
+          gEl.textContent = formatMs(Date.now() - game.timestamps.start);
+        }
+      }
+
+      if (spotify && spotify.timestamps && spotify.timestamps.start && spotify.timestamps.end) {
+        const { start, end } = spotify.timestamps;
+        const total = Math.max(1, end - start);
+        const elapsed = Math.min(total, Math.max(0, Date.now() - start));
+        const pct = (elapsed / total) * 100;
+
+        const curEl = document.getElementById(`sp-cur-${userId}`);
+        const endEl = document.getElementById(`sp-end-${userId}`);
+        const fillEl = document.getElementById(`sp-fill-${userId}`);
+
+        if (curEl) curEl.textContent = formatMs(elapsed);
+        if (endEl) endEl.textContent = formatMs(total);
+        if (fillEl) fillEl.style.width = `${pct}%`;
+      }
+    }
+
+    function renderPresence(userId, data, seq = 0) {
       if (!data) return;
+      if (seq && seq < lastPresenceSeq) return;
+      if (seq) lastPresenceSeq = seq;
 
       const user = data.discord_user;
       if (user) {
@@ -880,107 +911,123 @@
         menuPreview.textContent = '';
       }
 
-      renderBio(userId, data.kv && data.kv.bio ? data.kv.bio : '');
+      renderQuoteBox(userId, data.kv && data.kv.bio ? data.kv.bio : '');
+
+      const game = activities.find(a => a.type === 0) || null;
+      const spotify = (data.listening_to_spotify && data.spotify) ? data.spotify : null;
+
+      // Preserve existing Spotify timestamps if same track is already playing to prevent bar reset/jump
+      let stableSpotify = null;
+      if (spotify) {
+        const prev = activeSpotifyState[userId];
+        const sameTrack = prev && prev.track_id === spotify.track_id && prev.song === spotify.song;
+        if (sameTrack && prev.timestamps && spotify.timestamps) {
+          const drift = Math.abs((prev.timestamps.start || 0) - (spotify.timestamps.start || 0));
+          stableSpotify = {
+            ...spotify,
+            timestamps: drift < 2500 ? prev.timestamps : spotify.timestamps
+          };
+        } else {
+          stableSpotify = spotify;
+        }
+        activeSpotifyState[userId] = stableSpotify;
+      } else {
+        delete activeSpotifyState[userId];
+      }
+
+      const activityBox = document.getElementById(`card-activity-${userId}`);
+      const nextSignature = JSON.stringify({
+        game: game ? { name: game.name, details: game.details, state: game.state, start: game.timestamps && game.timestamps.start } : null,
+        sp: stableSpotify ? { track_id: stableSpotify.track_id, song: stableSpotify.song, artist: stableSpotify.artist, start: stableSpotify.timestamps && stableSpotify.timestamps.start, end: stableSpotify.timestamps && stableSpotify.timestamps.end } : null
+      });
+
+      if (activityBox.dataset.sig !== nextSignature) {
+        activityBox.dataset.sig = nextSignature;
+        const cardsHtml = [];
+
+        if (game) {
+          let imgUrl = '';
+          if (game.assets && game.assets.large_image) {
+            imgUrl = game.assets.large_image.startsWith('mp:external/')
+              ? game.assets.large_image.replace(/mp:external\/[^/]+\/https\//, 'https://')
+              : `https://cdn.discordapp.com/app-assets/${game.application_id}/${game.assets.large_image}.png`;
+          }
+          cardsHtml.push(`
+            <div class="activity-card">
+              <div class="activity-top-bar">
+                <span>Playing</span>
+                <span>•••</span>
+              </div>
+              <div class="activity-body">
+                ${imgUrl ? `<img class="activity-img" src="${imgUrl}" alt="Game">` : `<div class="activity-img"></div>`}
+                <div class="activity-meta">
+                  <span class="activity-title">${game.name}</span>
+                  ${game.details ? `<span class="activity-sub">${game.details}</span>` : ''}
+                  ${game.state ? `<span class="activity-sub">${game.state}</span>` : ''}
+                  ${game.timestamps && game.timestamps.start ? `<span class="activity-timer" id="game-timer-${userId}">00:00</span>` : ''}
+                </div>
+              </div>
+            </div>
+          `);
+        }
+
+        if (stableSpotify) {
+          cardsHtml.push(`
+            <div class="activity-card">
+              <div class="activity-top-bar">
+                <span>Listening to Spotify</span>
+                <span>•••</span>
+              </div>
+              <div class="activity-body">
+                <img class="activity-img" src="${stableSpotify.album_art_url}" alt="Album">
+                <div class="activity-meta">
+                  <span class="activity-title">${stableSpotify.song}</span>
+                  <span class="activity-sub">${stableSpotify.artist}</span>
+                  <div class="spotify-progress">
+                    <span id="sp-cur-${userId}">00:00</span>
+                    <div class="spotify-track">
+                      <div class="spotify-fill" id="sp-fill-${userId}"></div>
+                    </div>
+                    <span id="sp-end-${userId}">00:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `);
+        }
+
+        if (cardsHtml.length > 0) {
+          activityBox.style.display = 'flex';
+          activityBox.style.flexDirection = 'column';
+          activityBox.style.gap = '8px';
+          activityBox.innerHTML = cardsHtml.join('');
+        } else {
+          activityBox.style.display = 'none';
+          activityBox.innerHTML = '';
+        }
+      }
 
       if (activityTimers[userId]) {
         clearInterval(activityTimers[userId]);
         delete activityTimers[userId];
       }
 
-      const activityBox = document.getElementById(`card-activity-${userId}`);
-      const game = activities.find(a => a.type === 0);
-      const cardsHtml = [];
-
-      if (game) {
-        let imgUrl = '';
-        if (game.assets && game.assets.large_image) {
-          imgUrl = game.assets.large_image.startsWith('mp:external/')
-            ? game.assets.large_image.replace(/mp:external\/[^/]+\/https\//, 'https://')
-            : `https://cdn.discordapp.com/app-assets/${game.application_id}/${game.assets.large_image}.png`;
-        }
-        cardsHtml.push(`
-          <div class="activity-card">
-            <div class="activity-top-bar">
-              <span>Playing</span>
-              <span>•••</span>
-            </div>
-            <div class="activity-body">
-              ${imgUrl ? `<img class="activity-img" src="${imgUrl}" alt="Game">` : `<div class="activity-img"></div>`}
-              <div class="activity-meta">
-                <span class="activity-title">${game.name}</span>
-                ${game.details ? `<span class="activity-sub">${game.details}</span>` : ''}
-                ${game.state ? `<span class="activity-sub">${game.state}</span>` : ''}
-                ${game.timestamps && game.timestamps.start ? `<span class="activity-timer" id="game-timer-${userId}">00:00</span>` : ''}
-              </div>
-            </div>
-          </div>
-        `);
-      }
-
-      if (data.listening_to_spotify && data.spotify) {
-        const sp = data.spotify;
-        cardsHtml.push(`
-          <div class="activity-card">
-            <div class="activity-top-bar">
-              <span>Listening to Spotify</span>
-              <span>•••</span>
-            </div>
-            <div class="activity-body">
-              <img class="activity-img" src="${sp.album_art_url}" alt="Album">
-              <div class="activity-meta">
-                <span class="activity-title">${sp.song}</span>
-                <span class="activity-sub">${sp.artist}</span>
-                <div class="spotify-progress">
-                  <span id="sp-cur-${userId}">00:00</span>
-                  <div class="spotify-track">
-                    <div class="spotify-fill" id="sp-fill-${userId}"></div>
-                  </div>
-                  <span id="sp-end-${userId}">00:00</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        `);
-      }
-
-      if (cardsHtml.length > 0) {
-        activityBox.style.display = 'flex';
-        activityBox.style.flexDirection = 'column';
-        activityBox.style.gap = '8px';
-        activityBox.innerHTML = cardsHtml.join('');
-
+      if (game || stableSpotify) {
+        updateActivityClock(userId, game, stableSpotify);
         activityTimers[userId] = setInterval(() => {
-          if (game && game.timestamps && game.timestamps.start) {
-            const gEl = document.getElementById(`game-timer-${userId}`);
-            if (gEl) gEl.textContent = formatMs(Date.now() - game.timestamps.start);
-          }
-          if (data.listening_to_spotify && data.spotify && data.spotify.timestamps) {
-            const { start, end } = data.spotify.timestamps;
-            const total = end - start;
-            const elapsed = Math.min(total, Math.max(0, Date.now() - start));
-            const curEl = document.getElementById(`sp-cur-${userId}`);
-            const endEl = document.getElementById(`sp-end-${userId}`);
-            const fillEl = document.getElementById(`sp-fill-${userId}`);
-            if (curEl && endEl && fillEl && total > 0) {
-              curEl.textContent = formatMs(elapsed);
-              endEl.textContent = formatMs(total);
-              fillEl.style.width = `${(elapsed / total) * 100}%`;
-            }
-          }
-        }, 1000);
-      } else {
-        activityBox.style.display = 'none';
-        activityBox.innerHTML = '';
+          updateActivityClock(userId, game, activeSpotifyState[userId] || stableSpotify);
+        }, 250);
       }
     }
 
     function pollRestPresence() {
+      const seq = Date.now();
       USER_IDS.forEach(id => {
-        fetch(`https://api.lanyard.rest/v1/users/${id}?t=${Date.now()}`, { cache: 'no-store' })
+        fetch(`https://api.lanyard.rest/v1/users/${id}?t=${seq}`, { cache: 'no-store' })
           .then(r => r.json())
           .then(json => {
             if (json && json.success && json.data) {
-              renderPresence(id, json.data);
+              renderPresence(id, json.data, seq);
             }
           })
           .catch(() => {});
@@ -991,7 +1038,7 @@
       USER_IDS.forEach(id => fetchProfileMetadata(id));
       pollRestPresence();
 
-      setInterval(pollRestPresence, 10000);
+      setInterval(pollRestPresence, 15000);
       setInterval(() => {
         USER_IDS.forEach(id => fetchProfileMetadata(id));
       }, 60000);
@@ -1002,6 +1049,7 @@
 
         ws.onmessage = (event) => {
           const msg = JSON.parse(event.data);
+          const seq = Date.now();
 
           if (msg.op === 1) {
             ws.send(JSON.stringify({
@@ -1017,9 +1065,9 @@
 
           if (msg.op === 0) {
             if (msg.t === 'INIT_STATE') {
-              Object.entries(msg.d).forEach(([id, presence]) => renderPresence(id, presence));
+              Object.entries(msg.d).forEach(([id, presence]) => renderPresence(id, presence, seq));
             } else if (msg.t === 'PRESENCE_UPDATE' && msg.d && msg.d.user_id) {
-              renderPresence(msg.d.user_id, msg.d);
+              renderPresence(msg.d.user_id, msg.d, seq);
             }
           }
         };
