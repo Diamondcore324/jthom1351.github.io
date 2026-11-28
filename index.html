@@ -168,7 +168,7 @@
       align-items: start;
     }
 
-    /* Authentic Discord User Profile Popout */
+    /* Discord User Profile Popout */
     .discord-popout {
       width: 100%;
       min-height: 610px;
@@ -224,7 +224,7 @@
       border: 6px solid #111214;
     }
 
-    /* Authentic Discord Custom Status Thought Bubble */
+    /* Custom Status Thought Bubble */
     .thought-bubble-wrap {
       position: relative;
       margin-bottom: 4px;
@@ -272,7 +272,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
-    /* Inner Dark Discord Profile Container */
+    /* Inner Discord Profile Container */
     .popout-inner-card {
       background-color: #1a1b1e;
       border-radius: 12px;
@@ -342,7 +342,6 @@
       background-color: #2b2d31;
     }
 
-    /* Discord About Me & Member Since Sections */
     .discord-section {
       display: flex;
       flex-direction: column;
@@ -578,8 +577,8 @@
                       <img class="card-avatar" id="card-avatar-1448088210667209068" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
                       <span class="card-status-dot" id="card-dot-1448088210667209068"></span>
                     </div>
-                    <div class="thought-bubble-wrap" id="bubble-wrap-1448088210667209068">
-                      <div class="thought-bubble" id="bubble-text-1448088210667209068">Sometimes things don't go well, don't make it rui...</div>
+                    <div class="thought-bubble-wrap" id="bubble-wrap-1448088210667209068" style="display: none;">
+                      <div class="thought-bubble" id="bubble-text-1448088210667209068"></div>
                     </div>
                   </div>
 
@@ -588,9 +587,7 @@
                       <span class="popout-display-name" id="card-name-1448088210667209068">Diamond</span>
                       <div class="popout-identity-row">
                         <span class="popout-username" id="card-user-1448088210667209068">jthom1</span>
-                        <div class="badges-row" id="badges-1448088210667209068">
-                          <span class="badge-item" title="Quest / Profile Badge">🌀</span>
-                        </div>
+                        <div class="badges-row" id="badges-1448088210667209068" style="display: none;"></div>
                       </div>
                     </div>
 
@@ -724,12 +721,6 @@
     const PINNED_QUOTES = {
       '1448088210667209068': `"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"`
     };
-    const FALLBACK_BUBBLES = {
-      '1448088210667209068': `Sometimes things don't go well, don't make it rui...`
-    };
-    const FALLBACK_BADGES = {
-      '1448088210667209068': [`<span class="badge-item" title="Quest / Profile Badge">🌀</span>`]
-    };
 
     const activityTimers = {};
     const activeSpotifyState = {};
@@ -802,9 +793,8 @@
       const bubbleWrap = document.getElementById(`bubble-wrap-${userId}`);
       const bubbleText = document.getElementById(`bubble-text-${userId}`);
       if (!bubbleWrap || !bubbleText) return;
-      const finalText = (text && text.trim()) || FALLBACK_BUBBLES[userId] || '';
-      if (finalText) {
-        bubbleText.textContent = finalText;
+      if (text && text.trim()) {
+        bubbleText.textContent = text.trim();
         bubbleWrap.style.display = 'block';
       } else {
         bubbleText.textContent = '';
@@ -874,10 +864,8 @@
         });
       }
 
-      const finalItems = items.length > 0 ? items : (FALLBACK_BADGES[userId] || []);
-
-      if (finalItems.length > 0) {
-        container.innerHTML = finalItems.join('');
+      if (items.length > 0) {
+        container.innerHTML = items.join('');
         container.style.display = 'inline-flex';
       } else {
         container.innerHTML = '';
@@ -891,7 +879,6 @@
         memberEl.textContent = getDiscordMemberSince(userId);
       }
       renderQuoteBox(userId);
-      renderBadges(userId, {});
 
       const bust = Date.now();
       const endpoints = [
