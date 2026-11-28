@@ -12,52 +12,61 @@
     }
 
     body {
-      background-color: #090b0f;
-      background-image: radial-gradient(circle at top, #131824 0%, #090b0f 70%);
+      background-color: #0b0d12;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(88, 101, 242, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #0c0e14 0%, #12151f 100%);
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       min-height: 100vh;
-      padding: 48px 16px;
+      padding: 48px 20px;
     }
 
+    /* Wide Sleek Container */
     .accordion-wrapper {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
       width: 100%;
-      max-width: 420px;
+      max-width: 540px;
     }
 
-    /* Collapsible Tab Card */
+    /* Milky Frosted Glass Tab Card */
     .profile-tab {
-      background: rgba(22, 27, 34, 0.75);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.035) 100%);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
       overflow: hidden;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .profile-tab:hover {
-      border-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.24);
     }
 
     .profile-tab.open {
-      border-color: rgba(88, 101, 242, 0.5);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
-    /* Tab Header Button */
+    /* Collapsible Header */
     .tab-header {
       width: 100%;
       background: transparent;
       border: none;
       color: #ffffff;
-      padding: 16px 20px;
+      padding: 18px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -69,54 +78,54 @@
     .tab-header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
     }
 
     .mini-avatar-wrap {
       position: relative;
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
     }
 
     .mini-avatar {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       object-fit: cover;
-      background-color: #21262d;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .status-dot {
-      position: absolute;
-      bottom: -1px;
-      right: -1px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 2px solid #161b22;
-      background-color: #747f8d; /* offline default */
+    .tab-title-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
-
-    .status-online { background-color: #23a55a; }
-    .status-idle { background-color: #f0b232; }
-    .status-dnd { background-color: #f23f43; }
-    .status-offline { background-color: #747f8d; }
 
     .tab-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-subtitle {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.6);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .chevron {
-      width: 20px;
-      height: 20px;
-      fill: #8b949e;
-      transition: transform 0.3s ease;
+      width: 22px;
+      height: 22px;
+      fill: rgba(255, 255, 255, 0.65);
+      transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1), fill 0.2s ease;
       flex-shrink: 0;
     }
 
@@ -125,11 +134,49 @@
       fill: #ffffff;
     }
 
-    /* Collapsible Body (Smooth Grid Animation) */
+    /* Status Indicators (Matches Discord DND/Online/Idle/Offline) */
+    .status-dot {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2.5px solid #181b24;
+      background-color: #747f8d;
+    }
+
+    .card-status-dot {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 4px solid #151821;
+      background-color: #747f8d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-online { background-color: #23a55a; }
+    .status-idle { background-color: #f0b232; }
+    .status-dnd { background-color: #f23f43; }
+    .status-dnd::after {
+      content: "";
+      width: 60%;
+      height: 2.5px;
+      background-color: #151821;
+      border-radius: 2px;
+    }
+    .status-offline { background-color: #747f8d; }
+
+    /* Accordion Collapse Animation */
     .tab-collapse {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+      transition: grid-template-rows 0.35s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     .profile-tab.open .tab-collapse {
@@ -141,65 +188,182 @@
     }
 
     .tab-content {
-      padding: 4px 20px 20px 20px;
+      padding: 0 22px 22px 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 16px;
     }
 
-    /* guns.lol Style Discord Status Card */
-    .discord-presence-card {
+    /* Full Discord Profile Card (Banner + Avatar + Thought Bubble + Bio + Spotify) */
+    .discord-profile-card {
+      background: rgba(15, 18, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-banner {
+      width: 100%;
+      height: 125px;
+      background: linear-gradient(135deg, #1f2433 0%, #2d354c 100%);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .profile-body {
+      padding: 0 18px 18px 18px;
+      position: relative;
+    }
+
+    .avatar-and-bubble-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      margin-top: -42px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-avatar-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+
+    .card-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #181b24;
+      border: 5px solid #151821;
+    }
+
+    /* Thought-Bubble Status Pill (Like Screenshot) */
+    .thought-bubble-wrap {
+      position: relative;
+      margin-bottom: 6px;
+      max-width: calc(100% - 100px);
+    }
+
+    .thought-bubble-wrap::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      bottom: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(34, 38, 49, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .thought-bubble-wrap::after {
+      content: "";
+      position: absolute;
+      left: -14px;
+      bottom: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(34, 38, 49, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .thought-bubble {
+      background: rgba(34, 38, 49, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #f2f3f5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .profile-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .profile-display-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .profile-username {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Bio Box */
+    .profile-bio-box {
       margin-top: 12px;
-      background: rgba(13, 17, 23, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: pre-line;
+    }
+
+    /* Spotify / Game Rich Presence Box */
+    .rich-activity-box {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .presence-top {
+    .activity-header-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .activity-main {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .card-avatar-wrap {
-      position: relative;
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-    }
-
-    .card-avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
+    .activity-art {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
       object-fit: cover;
-      background-color: #21262d;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    .card-status-dot {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      border: 3px solid #0d1117;
-      background-color: #747f8d;
-    }
-
-    .presence-user-info {
+    .activity-details {
       display: flex;
       flex-direction: column;
       min-width: 0;
+      flex: 1;
     }
 
-    .presence-display-name {
-      font-size: 16px;
+    .activity-name {
+      font-size: 14.5px;
       font-weight: 700;
       color: #ffffff;
       white-space: nowrap;
@@ -207,63 +371,45 @@
       text-overflow: ellipsis;
     }
 
-    .presence-username {
+    .activity-sub {
       font-size: 13px;
-      color: #8b949e;
-    }
-
-    .presence-custom-status {
-      font-size: 13px;
-      color: #c9d1d9;
-      margin-top: 2px;
+      color: rgba(255, 255, 255, 0.7);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .presence-activity {
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 8px;
-      padding: 10px;
+    /* Spotify Progress Bar */
+    .spotify-progress-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 12px;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.65);
     }
 
-    .activity-img {
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .activity-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .activity-title {
-      font-weight: 600;
-      color: #ffffff;
-      white-space: nowrap;
+    .spotify-bar-bg {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .activity-sub {
-      color: #8b949e;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .spotify-bar-fill {
+      height: 100%;
+      background: #ffffff;
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.5s linear;
     }
 
-    /* Social Link Buttons */
-    .links-list {
-      display: flex;
-      flex-direction: column;
+    /* App-Colored Buttons Grid */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
@@ -274,15 +420,21 @@
       gap: 10px;
       color: #ffffff;
       text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      padding: 12px 20px;
-      border-radius: 8px;
-      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-btn.full-span {
+      grid-column: span 2;
     }
 
     .social-btn:hover {
       transform: translateY(-2px);
+      filter: brightness(1.08);
     }
 
     .social-btn:active {
@@ -296,52 +448,52 @@
       flex-shrink: 0;
     }
 
+    /* Vibrant App Colors */
     .btn-discord {
-      background-color: #5865F2;
-      box-shadow: 0 4px 14px rgba(88, 101, 242, 0.3);
-    }
-    .btn-discord:hover {
-      background-color: #4752C4;
-      box-shadow: 0 6px 18px rgba(88, 101, 242, 0.45);
+      background: linear-gradient(135deg, #5865F2 0%, #4752C4 100%);
+      box-shadow: 0 4px 16px rgba(88, 101, 242, 0.4);
     }
 
     .btn-tiktok {
-      background-color: #161823;
-      border: 1px solid #30363d;
-    }
-    .btn-tiktok:hover {
-      background-color: #212433;
-      border-color: #fe2c55;
+      background: linear-gradient(135deg, #161823 0%, #251622 50%, #142629 100%);
+      border-color: rgba(254, 44, 85, 0.55);
+      box-shadow: 0 4px 16px rgba(254, 44, 85, 0.28);
     }
 
     .btn-steam {
-      background-color: #1b2838;
-      border: 1px solid #2a475e;
-    }
-    .btn-steam:hover {
-      background-color: #2a475e;
+      background: linear-gradient(135deg, #1b2838 0%, #2a475e 100%);
+      border-color: rgba(102, 192, 244, 0.45);
+      box-shadow: 0 4px 16px rgba(42, 71, 94, 0.45);
     }
 
     .btn-spotify {
-      background-color: #1DB954;
-    }
-    .btn-spotify:hover {
-      background-color: #1aa34a;
+      background: linear-gradient(135deg, #1DB954 0%, #158f40 100%);
+      box-shadow: 0 4px 16px rgba(29, 185, 84, 0.4);
     }
 
     .btn-roblox {
-      background-color: #232527;
-      border: 1px solid #393b3d;
-    }
-    .btn-roblox:hover {
-      background-color: #393b3d;
+      background: linear-gradient(135deg, #2b2d31 0%, #18191c 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.14);
     }
 
     .btn-xbox {
-      background-color: #107C10;
+      background: linear-gradient(135deg, #107C10 0%, #0b5a0b 100%);
+      box-shadow: 0 4px 16px rgba(16, 124, 16, 0.4);
     }
-    .btn-xbox:hover {
-      background-color: #0e6b0e;
+
+    .btn-pinterest {
+      background: linear-gradient(135deg, #E60023 0%, #ad081b 100%);
+      box-shadow: 0 4px 16px rgba(230, 0, 35, 0.4);
+    }
+
+    @media (max-width: 460px) {
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+      .social-btn.full-span {
+        grid-column: span 1;
+      }
     }
   </style>
 </head>
@@ -349,15 +501,18 @@
 
   <div class="accordion-wrapper">
 
-    <!-- TAB 1: YOUR PROFILE (1448088210667209068) -->
-    <div class="profile-tab" id="tab-1448088210667209068">
+    <!-- TAB 1: DIAMOND (1448088210667209068) -->
+    <div class="profile-tab open" id="tab-1448088210667209068">
       <button class="tab-header" onclick="toggleTab('tab-1448088210667209068')">
         <div class="tab-header-left">
           <div class="mini-avatar-wrap">
             <img class="mini-avatar" id="mini-avatar-1448088210667209068" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
             <span class="status-dot" id="mini-dot-1448088210667209068"></span>
           </div>
-          <span class="tab-title" id="tab-title-1448088210667209068">Loading...</span>
+          <div class="tab-title-group">
+            <span class="tab-title" id="tab-title-1448088210667209068">Diamond</span>
+            <span class="tab-subtitle" id="tab-sub-1448088210667209068">Syncing Discord status...</span>
+          </div>
         </div>
         <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
       </button>
@@ -366,24 +521,32 @@
         <div class="tab-inner">
           <div class="tab-content">
 
-            <!-- Live Discord Presence Card -->
-            <div class="discord-presence-card">
-              <div class="presence-top">
-                <div class="card-avatar-wrap">
-                  <img class="card-avatar" id="card-avatar-1448088210667209068" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
-                  <span class="card-status-dot" id="card-dot-1448088210667209068"></span>
+            <!-- Full Discord Profile Card -->
+            <div class="discord-profile-card">
+              <div class="profile-banner" id="banner-1448088210667209068"></div>
+              <div class="profile-body">
+                <div class="avatar-and-bubble-row">
+                  <div class="card-avatar-wrap">
+                    <img class="card-avatar" id="card-avatar-1448088210667209068" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
+                    <span class="card-status-dot" id="card-dot-1448088210667209068"></span>
+                  </div>
+                  <div class="thought-bubble-wrap" id="bubble-wrap-1448088210667209068" style="display: none;">
+                    <div class="thought-bubble" id="bubble-text-1448088210667209068"></div>
+                  </div>
                 </div>
-                <div class="presence-user-info">
-                  <span class="presence-display-name" id="card-name-1448088210667209068">Loading...</span>
-                  <span class="presence-username" id="card-user-1448088210667209068">@user</span>
-                  <span class="presence-custom-status" id="card-custom-1448088210667209068">Offline</span>
+
+                <div class="profile-identity">
+                  <span class="profile-display-name" id="card-name-1448088210667209068">Diamond</span>
+                  <span class="profile-username" id="card-user-1448088210667209068">@jthom1</span>
                 </div>
+
+                <div class="profile-bio-box" id="card-bio-1448088210667209068" style="display: none;"></div>
+                <div id="card-activity-1448088210667209068" style="display: none;"></div>
               </div>
-              <div id="card-activity-1448088210667209068" style="display: none;"></div>
             </div>
 
-            <!-- Links -->
-            <div class="links-list">
+            <!-- App-Colored Links -->
+            <div class="links-grid">
               <a href="https://discord.com/users/1448088210667209068" class="social-btn btn-discord" target="_blank" rel="noopener noreferrer">
                 <svg class="social-icon" viewBox="0 0 127.14 96.36"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
                 <span>Discord</span>
@@ -420,7 +583,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: OTHER DUDE'S PROFILE (1457651136189304931) -->
+    <!-- TAB 2: OTHER PERSON (1457651136189304931) -->
     <div class="profile-tab" id="tab-1457651136189304931">
       <button class="tab-header" onclick="toggleTab('tab-1457651136189304931')">
         <div class="tab-header-left">
@@ -428,7 +591,10 @@
             <img class="mini-avatar" id="mini-avatar-1457651136189304931" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Avatar">
             <span class="status-dot" id="mini-dot-1457651136189304931"></span>
           </div>
-          <span class="tab-title" id="tab-title-1457651136189304931">Loading...</span>
+          <div class="tab-title-group">
+            <span class="tab-title" id="tab-title-1457651136189304931">Loading...</span>
+            <span class="tab-subtitle" id="tab-sub-1457651136189304931">Syncing Discord status...</span>
+          </div>
         </div>
         <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
       </button>
@@ -437,27 +603,45 @@
         <div class="tab-inner">
           <div class="tab-content">
 
-            <!-- Live Discord Presence Card -->
-            <div class="discord-presence-card">
-              <div class="presence-top">
-                <div class="card-avatar-wrap">
-                  <img class="card-avatar" id="card-avatar-1457651136189304931" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Avatar">
-                  <span class="card-status-dot" id="card-dot-1457651136189304931"></span>
+            <!-- Full Discord Profile Card -->
+            <div class="discord-profile-card">
+              <div class="profile-banner" id="banner-1457651136189304931"></div>
+              <div class="profile-body">
+                <div class="avatar-and-bubble-row">
+                  <div class="card-avatar-wrap">
+                    <img class="card-avatar" id="card-avatar-1457651136189304931" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Avatar">
+                    <span class="card-status-dot" id="card-dot-1457651136189304931"></span>
+                  </div>
+                  <div class="thought-bubble-wrap" id="bubble-wrap-1457651136189304931" style="display: none;">
+                    <div class="thought-bubble" id="bubble-text-1457651136189304931"></div>
+                  </div>
                 </div>
-                <div class="presence-user-info">
-                  <span class="presence-display-name" id="card-name-1457651136189304931">Loading...</span>
-                  <span class="presence-username" id="card-user-1457651136189304931">@user</span>
-                  <span class="presence-custom-status" id="card-custom-1457651136189304931">Offline</span>
+
+                <div class="profile-identity">
+                  <span class="profile-display-name" id="card-name-1457651136189304931">Loading...</span>
+                  <span class="profile-username" id="card-user-1457651136189304931">@user</span>
                 </div>
+
+                <div class="profile-bio-box" id="card-bio-1457651136189304931" style="display: none;"></div>
+                <div id="card-activity-1457651136189304931" style="display: none;"></div>
               </div>
-              <div id="card-activity-1457651136189304931" style="display: none;"></div>
             </div>
 
-            <!-- Only Discord Link -->
-            <div class="links-list">
+            <!-- App-Colored Links (Discord, Roblox, Pinterest) -->
+            <div class="links-grid">
               <a href="https://discord.com/users/1457651136189304931" class="social-btn btn-discord" target="_blank" rel="noopener noreferrer">
                 <svg class="social-icon" viewBox="0 0 127.14 96.36"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
                 <span>Discord</span>
+              </a>
+
+              <a href="https://www.roblox.com/users/3108359732/profile" class="social-btn btn-roblox" target="_blank" rel="noopener noreferrer">
+                <svg class="social-icon" viewBox="0 0 24 24"><path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 15.354l-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.289z"/></svg>
+                <span>Roblox</span>
+              </a>
+
+              <a href="https://au.pinterest.com/cheesethend/" class="social-btn btn-pinterest full-span" target="_blank" rel="noopener noreferrer">
+                <svg class="social-icon" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg>
+                <span>Pinterest</span>
               </a>
             </div>
 
@@ -470,8 +654,8 @@
 
   <script>
     const USER_IDS = ['1448088210667209068', '1457651136189304931'];
+    const spotifyTimers = {};
 
-    // Accordion toggle: clicking opens selected tab and collapses others
     function toggleTab(tabId) {
       const target = document.getElementById(tabId);
       const isAlreadyOpen = target.classList.contains('open');
@@ -485,124 +669,252 @@
       }
     }
 
-    function getAvatarUrl(user) {
-      if (user.avatar) {
-        const ext = user.avatar.startsWith('a_') ? 'gif' : 'png';
-        return `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=128`;
-      }
-      const index = (BigInt(user.id) >> 22n) % 6n;
-      return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
-    }
-
-    function applyStatusColor(el, status) {
+    function applyStatusClass(el, status) {
+      if (!el) return;
       el.classList.remove('status-online', 'status-idle', 'status-dnd', 'status-offline');
       el.classList.add(`status-${status || 'offline'}`);
     }
 
-    async function updateDiscordUser(userId) {
+    function formatMs(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // Fetch public Discord Banner, Bio & Avatar metadata
+    async function fetchProfileMetadata(userId) {
       try {
-        // Primary: Lanyard API (live status, custom status, Spotify, games, display name)
-        const res = await fetch(`https://api.lanyard.rest/v1/users/${userId}`);
-        const json = await res.json();
+        const res = await fetch(`https://discordlookup.mesalytic.moe/v1/user/${userId}`);
+        if (!res.ok) return;
+        const data = await res.json();
 
-        if (json.success && json.data) {
-          const data = json.data;
-          const user = data.discord_user;
-          const displayName = user.global_name || user.username;
-          const avatarUrl = getAvatarUrl(user);
-          const status = data.discord_status || 'offline';
-
-          // Update Tab Header
+        const displayName = data.global_name || data.username;
+        if (displayName) {
           document.getElementById(`tab-title-${userId}`).textContent = displayName;
-          document.getElementById(`mini-avatar-${userId}`).src = avatarUrl;
-          applyStatusColor(document.getElementById(`mini-dot-${userId}`), status);
-
-          // Update Presence Card
           document.getElementById(`card-name-${userId}`).textContent = displayName;
-          document.getElementById(`card-user-${userId}`).textContent = `@${user.username}`;
-          document.getElementById(`card-avatar-${userId}`).src = avatarUrl;
-          applyStatusColor(document.getElementById(`card-dot-${userId}`), status);
+        }
+        if (data.username) {
+          document.getElementById(`card-user-${userId}`).textContent = `@${data.username}`;
+        }
+        if (data.avatar && data.avatar.link) {
+          document.getElementById(`mini-avatar-${userId}`).src = data.avatar.link;
+          document.getElementById(`card-avatar-${userId}`).src = data.avatar.link;
+        }
 
-          // Custom Status or Online State
-          const customActivity = data.activities.find(a => a.type === 4);
-          const statusLabels = {
-            online: 'Online',
-            idle: 'Idle',
-            dnd: 'Do Not Disturb',
-            offline: 'Offline'
-          };
-          const customText = customActivity && customActivity.state
-            ? `${customActivity.emoji ? customActivity.emoji.name + ' ' : ''}${customActivity.state}`
-            : statusLabels[status];
-          document.getElementById(`card-custom-${userId}`).textContent = customText;
+        // Banner image or accent color
+        const bannerEl = document.getElementById(`banner-${userId}`);
+        if (data.banner && data.banner.link) {
+          bannerEl.style.backgroundImage = `url('${data.banner.link}?size=600')`;
+        } else if (data.banner && data.banner.color) {
+          bannerEl.style.background = data.banner.color;
+        } else if (data.accent_color) {
+          bannerEl.style.background = `#${data.accent_color.toString(16).padStart(6, '0')}`;
+        }
 
-          // Rich Activity (Spotify or Game)
-          const activityBox = document.getElementById(`card-activity-${userId}`);
-          if (data.listening_to_spotify && data.spotify) {
-            activityBox.style.display = 'flex';
-            activityBox.className = 'presence-activity';
-            activityBox.innerHTML = `
-              <img class="activity-img" src="${data.spotify.album_art_url}" alt="Album">
-              <div class="activity-text">
-                <span class="activity-title">Listening to ${data.spotify.song}</span>
-                <span class="activity-sub">by ${data.spotify.artist}</span>
-              </div>
-            `;
-          } else {
-            const game = data.activities.find(a => a.type === 0);
-            if (game) {
-              let imgUrl = '';
-              if (game.assets && game.assets.large_image) {
-                imgUrl = game.assets.large_image.startsWith('mp:external/')
-                  ? game.assets.large_image.replace(/mp:external\/[^/]+\/https\//, 'https://')
-                  : `https://cdn.discordapp.com/app-assets/${game.application_id}/${game.assets.large_image}.png`;
-              }
-              activityBox.style.display = 'flex';
-              activityBox.className = 'presence-activity';
-              activityBox.innerHTML = `
-                ${imgUrl ? `<img class="activity-img" src="${imgUrl}" alt="Game">` : ''}
-                <div class="activity-text">
-                  <span class="activity-title">Playing ${game.name}</span>
-                  <span class="activity-sub">${game.details || game.state || ''}</span>
-                </div>
-              `;
-            } else {
-              activityBox.style.display = 'none';
-            }
-          }
-          return;
+        // Bio if exposed
+        const bioEl = document.getElementById(`card-bio-${userId}`);
+        if (data.bio && data.bio.trim()) {
+          bioEl.textContent = data.bio;
+          bioEl.style.display = 'block';
         }
       } catch (e) {
-        // Fallback below if Lanyard isn't linked yet
+        // Ignore network errors silently
       }
+    }
 
-      // Fallback lookup if user hasn't joined discord.gg/lanyard yet
-      try {
-        const fallbackRes = await fetch(`https://discordlookup.mesalytic.moe/v1/user/${userId}`);
-        if (fallbackRes.ok) {
-          const user = await fallbackRes.json();
-          const displayName = user.global_name || user.username || userId;
-          const avatarUrl = user.avatar ? user.avatar.link : `https://cdn.discordapp.com/embed/avatars/0.png`;
+    // Render live Lanyard presence (Status, Custom Status Thought Bubble, Bio KV, Spotify, Games)
+    function renderPresence(userId, data) {
+      if (!data) return;
 
-          document.getElementById(`tab-title-${userId}`).textContent = displayName;
+      const user = data.discord_user;
+      if (user) {
+        const displayName = user.global_name || user.username;
+        document.getElementById(`tab-title-${userId}`).textContent = displayName;
+        document.getElementById(`card-name-${userId}`).textContent = displayName;
+        document.getElementById(`card-user-${userId}`).textContent = `@${user.username}`;
+
+        if (user.avatar) {
+          const ext = user.avatar.startsWith('a_') ? 'gif' : 'png';
+          const avatarUrl = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=256`;
           document.getElementById(`mini-avatar-${userId}`).src = avatarUrl;
-          document.getElementById(`card-name-${userId}`).textContent = displayName;
-          document.getElementById(`card-user-${userId}`).textContent = `@${user.username}`;
           document.getElementById(`card-avatar-${userId}`).src = avatarUrl;
-          document.getElementById(`card-custom-${userId}`).textContent = 'Offline';
         }
-      } catch (err) {
-        document.getElementById(`tab-title-${userId}`).textContent = `User ${userId}`;
       }
+
+      const status = data.discord_status || 'offline';
+      applyStatusClass(document.getElementById(`mini-dot-${userId}`), status);
+      applyStatusClass(document.getElementById(`card-dot-${userId}`), status);
+
+      // Custom Status (Thought Bubble)
+      const activities = data.activities || [];
+      const customActivity = activities.find(a => a.type === 4);
+      const bubbleWrap = document.getElementById(`bubble-wrap-${userId}`);
+      const bubbleText = document.getElementById(`bubble-text-${userId}`);
+      const tabSub = document.getElementById(`tab-sub-${userId}`);
+
+      const statusNames = {
+        online: 'Online',
+        idle: 'Idle',
+        dnd: 'Do Not Disturb',
+        offline: 'Offline'
+      };
+
+      if (customActivity && (customActivity.state || customActivity.emoji)) {
+        const emojiStr = customActivity.emoji ? `${customActivity.emoji.name} ` : '';
+        const textStr = `${emojiStr}${customActivity.state || ''}`.trim();
+        bubbleText.textContent = textStr;
+        bubbleWrap.style.display = 'block';
+        tabSub.textContent = textStr;
+      } else {
+        bubbleWrap.style.display = 'none';
+        tabSub.textContent = statusNames[status] || 'Offline';
+      }
+
+      // Optional Lanyard KV Bio override (if user sets a "bio" key in Lanyard)
+      if (data.kv && data.kv.bio) {
+        const bioEl = document.getElementById(`card-bio-${userId}`);
+        bioEl.textContent = data.kv.bio;
+        bioEl.style.display = 'block';
+      }
+
+      // Clear any existing Spotify progress interval
+      if (spotifyTimers[userId]) {
+        clearInterval(spotifyTimers[userId]);
+        delete spotifyTimers[userId];
+      }
+
+      const activityBox = document.getElementById(`card-activity-${userId}`);
+
+      // 1. Spotify Live Card with Ticking Progress Bar
+      if (data.listening_to_spotify && data.spotify) {
+        const sp = data.spotify;
+        activityBox.style.display = 'flex';
+        activityBox.className = 'rich-activity-box';
+        activityBox.innerHTML = `
+          <div class="activity-header-label">Listening to Spotify</div>
+          <div class="activity-main">
+            <img class="activity-art" src="${sp.album_art_url}" alt="Album Art">
+            <div class="activity-details">
+              <span class="activity-name">${sp.song}</span>
+              <span class="activity-sub">${sp.artist}</span>
+              <div class="spotify-progress-row">
+                <span id="sp-cur-${userId}">00:00</span>
+                <div class="spotify-bar-bg">
+                  <div class="spotify-bar-fill" id="sp-fill-${userId}"></div>
+                </div>
+                <span id="sp-end-${userId}">00:00</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (sp.timestamps && sp.timestamps.start && sp.timestamps.end) {
+          const total = sp.timestamps.end - sp.timestamps.start;
+          document.getElementById(`sp-end-${userId}`).textContent = formatMs(total);
+
+          const updateProgress = () => {
+            const elapsed = Math.min(total, Math.max(0, Date.now() - sp.timestamps.start));
+            const pct = total > 0 ? (elapsed / total) * 100 : 0;
+            const curEl = document.getElementById(`sp-cur-${userId}`);
+            const fillEl = document.getElementById(`sp-fill-${userId}`);
+            if (curEl && fillEl) {
+              curEl.textContent = formatMs(elapsed);
+              fillEl.style.width = `${pct}%`;
+            }
+          };
+          updateProgress();
+          spotifyTimers[userId] = setInterval(updateProgress, 1000);
+        }
+        return;
+      }
+
+      // 2. Game / Rich Presence Activity
+      const game = activities.find(a => a.type === 0);
+      if (game) {
+        let imgUrl = '';
+        if (game.assets && game.assets.large_image) {
+          imgUrl = game.assets.large_image.startsWith('mp:external/')
+            ? game.assets.large_image.replace(/mp:external\/[^/]+\/https\//, 'https://')
+            : `https://cdn.discordapp.com/app-assets/${game.application_id}/${game.assets.large_image}.png`;
+        }
+        activityBox.style.display = 'flex';
+        activityBox.className = 'rich-activity-box';
+        activityBox.innerHTML = `
+          <div class="activity-header-label">Playing a Game</div>
+          <div class="activity-main">
+            ${imgUrl ? `<img class="activity-art" src="${imgUrl}" alt="Game">` : ''}
+            <div class="activity-details">
+              <span class="activity-name">${game.name}</span>
+              ${game.details ? `<span class="activity-sub">${game.details}</span>` : ''}
+              ${game.state ? `<span class="activity-sub">${game.state}</span>` : ''}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      activityBox.style.display = 'none';
     }
 
-    function refreshAll() {
-      USER_IDS.forEach(id => updateDiscordUser(id));
+    // Initial REST fetch + Real-Time WebSocket for instant status updates
+    async function initSync() {
+      USER_IDS.forEach(id => {
+        fetchProfileMetadata(id);
+        fetch(`https://api.lanyard.rest/v1/users/${id}`)
+          .then(r => r.json())
+          .then(json => {
+            if (json.success) {
+              renderPresence(id, json.data);
+            } else {
+              document.getElementById(`tab-sub-${id}`).textContent = 'Offline';
+            }
+          })
+          .catch(() => {
+            document.getElementById(`tab-sub-${id}`).textContent = 'Offline';
+          });
+      });
+
+      // Live WebSocket connection for instant updates
+      function connectLanyardWS() {
+        const ws = new WebSocket('wss://api.lanyard.rest/socket');
+        let heartbeat;
+
+        ws.onmessage = (event) => {
+          const msg = JSON.parse(event.data);
+
+          if (msg.op === 1) {
+            // Hello: subscribe to both user IDs & start heartbeat
+            ws.send(JSON.stringify({
+              op: 2,
+              d: { subscribe_to_ids: USER_IDS }
+            }));
+            heartbeat = setInterval(() => {
+              if (ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ op: 3 }));
+              }
+            }, msg.d.heartbeat_interval);
+          }
+
+          if (msg.op === 0) {
+            if (msg.t === 'INIT_STATE') {
+              Object.entries(msg.d).forEach(([id, presence]) => renderPresence(id, presence));
+            } else if (msg.t === 'PRESENCE_UPDATE' && msg.d.user_id) {
+              renderPresence(msg.d.user_id, msg.d);
+            }
+          }
+        };
+
+        ws.onclose = () => {
+          clearInterval(heartbeat);
+          setTimeout(connectLanyardWS, 5000);
+        };
+      }
+
+      connectLanyardWS();
     }
 
-    // Initial load + auto-update every 15 seconds
-    refreshAll();
-    setInterval(refreshAll, 15000);
+    initSync();
   </script>
 
 </body>
