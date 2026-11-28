@@ -519,6 +519,12 @@
       background-color: #35373c;
     }
 
+    .brick-btn.disabled-btn {
+      opacity: 0.65;
+      cursor: default;
+      pointer-events: none;
+    }
+
     /* Quote Box */
     .right-quote-box {
       background-color: #1a1b1e;
@@ -668,7 +674,7 @@
                     <div class="popout-names">
                       <span class="popout-display-name" id="card-name-1457651136189304931">G7X</span>
                       <div class="popout-identity-row">
-                        <span class="popout-username" id="card-user-1457651136189304931">user</span>
+                        <span class="popout-username" id="card-user-1457651136189304931">Syncing</span>
                         <div class="badges-row" id="badges-1457651136189304931" style="display: none;"></div>
                       </div>
                     </div>
@@ -700,9 +706,9 @@
                 <div class="discord-menu-box"></div>
 
                 <div class="bricks-grid">
-                  <a href="https://discord.com/users/1457651136189304931" class="brick-btn" target="_blank" rel="noopener noreferrer">Discord</a>
-                  <a href="https://www.roblox.com/users/3108359732/profile" class="brick-btn" target="_blank" rel="noopener noreferrer">Roblox</a>
-                  <a href="https://au.pinterest.com/cheesethend/" class="brick-btn" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                  <span class="brick-btn disabled-btn" aria-disabled="true">Discord</span>
+                  <span class="brick-btn disabled-btn" aria-disabled="true">Roblox</span>
+                  <span class="brick-btn disabled-btn" aria-disabled="true">Pinterest</span>
                 </div>
 
                 <div class="right-quote-box" id="quote-1457651136189304931" style="display: none;"></div>
@@ -718,6 +724,9 @@
 
   <script>
     const USER_IDS = ['1448088210667209068', '1457651136189304931'];
+    const LOCKED_USERNAMES = {
+      '1457651136189304931': 'Syncing'
+    };
     const PINNED_QUOTES = {
       '1448088210667209068': `"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"`
     };
@@ -741,6 +750,16 @@
       { bit: 1 << 18, label: 'Moderator Programs Alumni', icon: '⚖️' },
       { bit: 1 << 22, label: 'Active Developer', icon: '⚡' }
     ];
+
+    function setUsernameLabel(userId, apiUsername) {
+      const userEl = document.getElementById(`card-user-${userId}`);
+      if (!userEl) return;
+      if (LOCKED_USERNAMES[userId]) {
+        userEl.textContent = LOCKED_USERNAMES[userId];
+      } else if (apiUsername) {
+        userEl.textContent = apiUsername;
+      }
+    }
 
     function getDiscordMemberSince(snowflake) {
       const DISCORD_EPOCH = 1420070400000n;
@@ -879,6 +898,7 @@
         memberEl.textContent = getDiscordMemberSince(userId);
       }
       renderQuoteBox(userId);
+      setUsernameLabel(userId);
 
       const bust = Date.now();
       const endpoints = [
@@ -898,7 +918,7 @@
             document.getElementById(`card-name-${userId}`).textContent = displayName;
           }
           if (data.username) {
-            document.getElementById(`card-user-${userId}`).textContent = data.username;
+            setUsernameLabel(userId, data.username);
           }
 
           if (data.banner && typeof data.banner === 'object' && data.banner.link) {
@@ -953,7 +973,7 @@
       if (user) {
         const displayName = user.global_name || user.username;
         document.getElementById(`card-name-${userId}`).textContent = displayName;
-        document.getElementById(`card-user-${userId}`).textContent = user.username;
+        setUsernameLabel(userId, user.username);
 
         if (user.avatar) {
           const ext = user.avatar.startsWith('a_') ? 'gif' : 'png';
