@@ -67,6 +67,7 @@
       border: none;
       color: #ffffff;
       padding: 14px 22px;
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -95,29 +96,6 @@
       border-radius: 50%;
       object-fit: cover;
       background-color: #1e1f22;
-    }
-
-    .tab-title-group {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .tab-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tab-subtitle {
-      font-size: 12.5px;
-      color: #b5bac1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .chevron {
@@ -548,15 +526,11 @@
 
       <!-- TAB 1: 1448088210667209068 -->
       <div class="profile-tab open" id="tab-1448088210667209068">
-        <button class="tab-header" onclick="toggleTab('tab-1448088210667209068')">
+        <button class="tab-header" onclick="toggleTab('tab-1448088210667209068')" aria-label="Toggle Profile 1">
           <div class="tab-header-left">
             <div class="mini-avatar-wrap">
-              <img class="mini-avatar" id="mini-avatar-1448088210667209068" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
+              <img class="mini-avatar" id="mini-avatar-1448088210667209068" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="">
               <span class="status-dot" id="mini-dot-1448088210667209068"></span>
-            </div>
-            <div class="tab-title-group">
-              <span class="tab-title" id="tab-title-1448088210667209068">Diamond</span>
-              <span class="tab-subtitle" id="tab-sub-1448088210667209068">Syncing status...</span>
             </div>
           </div>
           <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
@@ -625,15 +599,11 @@
 
       <!-- TAB 2: 1457651136189304931 -->
       <div class="profile-tab" id="tab-1457651136189304931">
-        <button class="tab-header" onclick="toggleTab('tab-1457651136189304931')">
+        <button class="tab-header" onclick="toggleTab('tab-1457651136189304931')" aria-label="Toggle Profile 2">
           <div class="tab-header-left">
             <div class="mini-avatar-wrap">
-              <img class="mini-avatar" id="mini-avatar-1457651136189304931" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Avatar">
+              <img class="mini-avatar" id="mini-avatar-1457651136189304931" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="">
               <span class="status-dot" id="mini-dot-1457651136189304931"></span>
-            </div>
-            <div class="tab-title-group">
-              <span class="tab-title" id="tab-title-1457651136189304931">G7X</span>
-              <span class="tab-subtitle" id="tab-sub-1457651136189304931">Syncing status...</span>
             </div>
           </div>
           <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
@@ -829,7 +799,6 @@
 
           const displayName = data.global_name || data.username;
           if (displayName) {
-            document.getElementById(`tab-title-${userId}`).textContent = displayName;
             document.getElementById(`card-name-${userId}`).textContent = displayName;
           }
           if (data.username) {
@@ -861,7 +830,6 @@
       const user = data.discord_user;
       if (user) {
         const displayName = user.global_name || user.username;
-        document.getElementById(`tab-title-${userId}`).textContent = displayName;
         document.getElementById(`card-name-${userId}`).textContent = displayName;
         document.getElementById(`card-user-${userId}`).textContent = `@${user.username}`;
 
@@ -894,7 +862,6 @@
       const customActivity = activities.find(a => a.type === 4);
       const bubbleWrap = document.getElementById(`bubble-wrap-${userId}`);
       const bubbleText = document.getElementById(`bubble-text-${userId}`);
-      const tabSub = document.getElementById(`tab-sub-${userId}`);
       const menuPreview = document.getElementById(`menu-custom-preview-${userId}`);
 
       let customStatusText = '';
@@ -907,11 +874,9 @@
       if (customStatusText) {
         bubbleText.textContent = customStatusText;
         bubbleWrap.style.display = 'block';
-        tabSub.textContent = customStatusText;
         menuPreview.textContent = customStatusText;
       } else {
         bubbleWrap.style.display = 'none';
-        tabSub.textContent = statusNames[status] || 'Offline';
         menuPreview.textContent = '';
       }
 
