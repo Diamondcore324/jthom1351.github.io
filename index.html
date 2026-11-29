@@ -165,7 +165,8 @@
       display: grid;
       grid-template-columns: 360px 1fr;
       gap: 22px;
-      align-items: start;
+      align-items: stretch;
+      flex: 1;
     }
 
     /* Discord User Profile Popout */
@@ -232,7 +233,6 @@
       max-width: calc(100% - 106px);
     }
 
-    /* Upper-left large connector dot */
     .thought-bubble-wrap::before {
       content: "";
       position: absolute;
@@ -247,7 +247,6 @@
       z-index: 1;
     }
 
-    /* Smaller dot closer to avatar */
     .thought-bubble-wrap::after {
       content: "";
       position: absolute;
@@ -491,6 +490,7 @@
       flex-direction: column;
       gap: 12px;
       width: 100%;
+      height: 100%;
     }
 
     .discord-menu-box {
@@ -533,21 +533,22 @@
       pointer-events: none;
     }
 
-    /* Quote Box */
-    .right-quote-box {
-      background-color: #1a1b1e;
-      border: 1px solid #2b2d31;
-      border-radius: 12px;
-      padding: 16px 18px;
+    /* Bottom Plain Quote Text */
+    .right-quote-text {
+      margin-top: auto;
+      padding: 4px 2px 0 2px;
       font-size: 14px;
       line-height: 1.55;
-      color: #dbdee1;
+      color: #b5bac1;
       white-space: pre-line;
     }
 
     @media (max-width: 900px) {
       .tab-content {
         grid-template-columns: 1fr;
+      }
+      .right-quote-text {
+        margin-top: 12px;
       }
     }
 
@@ -639,9 +640,10 @@
                   <a href="https://www.roblox.com/users/9602674116/profile" class="brick-btn" target="_blank" rel="noopener noreferrer">Roblox</a>
                   <a href="https://www.xbox.com/play/user/JST20000" class="brick-btn" target="_blank" rel="noopener noreferrer">Xbox</a>
                   <a href="https://github.com/Diamondcore324?tab=repositories" class="brick-btn" target="_blank" rel="noopener noreferrer">Github</a>
+                  <a href="https://dev.natchland.dev/Diamond" class="brick-btn" target="_blank" rel="noopener noreferrer">Gitea</a>
                 </div>
 
-                <div class="right-quote-box" id="quote-1448088210667209068">"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"</div>
+                <div class="right-quote-text" id="quote-1448088210667209068">"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"</div>
               </div>
 
             </div>
@@ -720,7 +722,7 @@
                   <span class="brick-btn disabled-btn" aria-disabled="true">Pinterest</span>
                 </div>
 
-                <div class="right-quote-box" id="quote-1457651136189304931" style="display: none;"></div>
+                <div class="right-quote-text" id="quote-1457651136189304931" style="display: none;"></div>
               </div>
 
             </div>
