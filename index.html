@@ -19,7 +19,7 @@
       font-family: "gg sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Cool Dark Night-Drive / Drift Backdrop */
+    /* Dark Night-Drive / Drift Backdrop */
     .screen-stage {
       position: relative;
       width: 100%;
@@ -103,6 +103,15 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
+    }
+
+    .tab-display-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f2f3f5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .mini-avatar-wrap {
@@ -605,6 +614,7 @@
               <img class="mini-avatar" id="mini-avatar-1448088210667209068" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="">
               <span class="status-dot" id="mini-dot-1448088210667209068"></span>
             </div>
+            <span class="tab-display-name" id="tab-name-1448088210667209068">Diamond</span>
           </div>
           <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
         </button>
@@ -690,6 +700,7 @@
               <img class="mini-avatar" id="mini-avatar-1457651136189304931" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="">
               <span class="status-dot" id="mini-dot-1457651136189304931"></span>
             </div>
+            <span class="tab-display-name" id="tab-name-1457651136189304931">G7X</span>
           </div>
           <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
         </button>
@@ -753,7 +764,7 @@
                   <span class="brick-btn disabled-btn" aria-disabled="true">Pinterest</span>
                 </div>
 
-                <div class="right-quote-text" id="quote-1457651136189304931" style="display: none;"></div>
+                <div class="right-quote-text" id="quote-1457651136189304931">"Sometimes you want to watch a show, it's stunning and once it shows its beauty you realise how peak the world can get. You get caught up in the noise of everyday life and forget to just slow down and actually take in the good moments around you. Whether it's a late night drive, a quiet evening, or finding something that genuinely pulls you in, those little moments hit different and remind you why it's all worth it."</div>
               </div>
 
             </div>
@@ -770,13 +781,14 @@
       '1457651136189304931': 'Syncing'
     };
     const PINNED_QUOTES = {
-      '1448088210667209068': `"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"`
+      '1448088210667209068': `"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"`,
+      '1457651136189304931': `"Sometimes you want to watch a show, it's stunning and once it shows its beauty you realise how peak the world can get. You get caught up in the noise of everyday life and forget to just slow down and actually take in the good moments around you. Whether it's a late night drive, a quiet evening, or finding something that genuinely pulls you in, those little moments hit different and remind you why it's all worth it."`
     };
 
     const activityTimers = {};
     const activeSpotifyState = {};
     const profileBios = {};
-    let lastPresenceSeq = 0;
+    const lastPresenceSeq = {};
 
     const DISCORD_FLAGS = [
       { bit: 1 << 0, label: 'Discord Staff', icon: '🛡️' },
@@ -792,6 +804,14 @@
       { bit: 1 << 18, label: 'Moderator Programs Alumni', icon: '⚖️' },
       { bit: 1 << 22, label: 'Active Developer', icon: '⚡' }
     ];
+
+    function setDisplayNameLabel(userId, displayName) {
+      if (!displayName) return;
+      const cardNameEl = document.getElementById(`card-name-${userId}`);
+      const tabNameEl = document.getElementById(`tab-name-${userId}`);
+      if (cardNameEl) cardNameEl.textContent = displayName;
+      if (tabNameEl) tabNameEl.textContent = displayName;
+    }
 
     function setUsernameLabel(userId, apiUsername) {
       const userEl = document.getElementById(`card-user-${userId}`);
@@ -957,7 +977,7 @@
 
           const displayName = data.global_name || data.username;
           if (displayName) {
-            document.getElementById(`card-name-${userId}`).textContent = displayName;
+            setDisplayNameLabel(userId, displayName);
           }
           if (data.username) {
             setUsernameLabel(userId, data.username);
@@ -1008,13 +1028,14 @@
 
     function renderPresence(userId, data, seq = 0) {
       if (!data) return;
-      if (seq && seq < lastPresenceSeq) return;
-      if (seq) lastPresenceSeq = seq;
+      const prevSeq = lastPresenceSeq[userId] || 0;
+      if (seq && seq < prevSeq) return;
+      if (seq) lastPresenceSeq[userId] = seq;
 
       const user = data.discord_user;
       if (user) {
         const displayName = user.global_name || user.username;
-        document.getElementById(`card-name-${userId}`).textContent = displayName;
+        setDisplayNameLabel(userId, displayName);
         setUsernameLabel(userId, user.username);
 
         if (user.avatar) {
@@ -1039,8 +1060,13 @@
       let customStatusText = '';
       if (customActivity) {
         const emojiStr = customActivity.emoji && customActivity.emoji.name ? `${customActivity.emoji.name} ` : '';
-        const statusBody = customActivity.state || (customActivity.name && customActivity.name !== 'Custom Status' ? customActivity.name : '');
+        const statusBody =
+          customActivity.state ||
+          customActivity.details ||
+          (customActivity.name && customActivity.name !== 'Custom Status' ? customActivity.name : '');
         customStatusText = `${emojiStr}${statusBody}`.trim();
+      } else if (data.kv && data.kv.status) {
+        customStatusText = String(data.kv.status).trim();
       }
       setBubbleText(userId, customStatusText);
 
