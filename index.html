@@ -14,20 +14,48 @@
     html, body {
       width: 100%;
       min-height: 100dvh;
-      background-color: #111214;
+      background-color: #0b0c0e;
       color: #f2f3f5;
       font-family: "gg sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
+    /* Cool Dark Night-Drive / Drift Backdrop */
     .screen-stage {
+      position: relative;
       width: 100%;
       min-height: 100dvh;
       padding: 20px;
       display: flex;
       flex-direction: column;
+      background-color: #0b0c0e;
+      background-image:
+        linear-gradient(180deg, rgba(11, 12, 14, 0.78) 0%, rgba(11, 12, 14, 0.62) 45%, rgba(11, 12, 14, 0.88) 100%),
+        radial-gradient(circle at 78% 22%, rgba(210, 220, 235, 0.14) 0%, transparent 38%),
+        repeating-linear-gradient(
+          -14deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        linear-gradient(135deg, #090a0c 0%, #14161a 48%, #0b0d10 100%);
+      overflow-x: clip;
+    }
+
+    .screen-stage::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 18% 82%, rgba(242, 63, 67, 0.07) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 15%, rgba(148, 163, 184, 0.08) 0%, transparent 45%);
+      z-index: 0;
     }
 
     .accordion-wrapper {
+      position: relative;
+      z-index: 1;
       width: 100%;
       flex: 1;
       display: flex;
@@ -38,7 +66,8 @@
     /* Collapsible Tab */
     .profile-tab {
       width: 100%;
-      background-color: #1e1f22;
+      background-color: rgba(30, 31, 34, 0.9);
+      backdrop-filter: blur(10px);
       border: 1px solid #2b2d31;
       border-radius: 10px;
       overflow: hidden;
@@ -52,7 +81,7 @@
 
     .tab-header {
       width: 100%;
-      background-color: #1e1f22;
+      background-color: rgba(30, 31, 34, 0.92);
       border: none;
       color: #f2f3f5;
       padding: 12px 18px;
@@ -66,7 +95,7 @@
     }
 
     .tab-header:hover {
-      background-color: #232428;
+      background-color: rgba(35, 36, 40, 0.96);
     }
 
     .tab-header-left {
@@ -539,8 +568,9 @@
       padding: 4px 2px 0 2px;
       font-size: 14px;
       line-height: 1.55;
-      color: #b5bac1;
+      color: #c7ccd1;
       white-space: pre-line;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
     @media (max-width: 900px) {
