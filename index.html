@@ -201,7 +201,7 @@
 
     .popout-avatar-row {
       display: flex;
-      align-items: flex-end;
+      align-items: flex-start;
       gap: 10px;
       margin-top: -46px;
       position: relative;
@@ -224,43 +224,51 @@
       border: 6px solid #111214;
     }
 
-    /* Custom Status Thought Bubble */
+    /* Custom Status Thought Bubble (Discord Desktop Style) */
     .thought-bubble-wrap {
       position: relative;
-      margin-bottom: 4px;
-      max-width: calc(100% - 104px);
+      margin-top: 48px;
+      margin-left: 4px;
+      max-width: calc(100% - 106px);
     }
 
+    /* Upper-left large connector dot */
     .thought-bubble-wrap::before {
       content: "";
       position: absolute;
-      left: -8px;
-      bottom: 10px;
-      width: 10px;
-      height: 10px;
+      left: 12px;
+      top: -6px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background-color: #232428;
-      border: 1px solid #313338;
+      border-top: 1px solid #313338;
+      border-left: 1px solid #313338;
+      z-index: 1;
     }
 
+    /* Smaller dot closer to avatar */
     .thought-bubble-wrap::after {
       content: "";
       position: absolute;
-      left: -14px;
-      bottom: 4px;
-      width: 5px;
-      height: 5px;
+      left: -2px;
+      top: -13px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background-color: #232428;
       border: 1px solid #313338;
+      z-index: 1;
     }
 
     .thought-bubble {
+      position: relative;
+      z-index: 2;
       background-color: #232428;
       border: 1px solid #313338;
-      border-radius: 16px;
-      padding: 8px 13px;
-      font-size: 13px;
+      border-radius: 18px;
+      padding: 8px 14px;
+      font-size: 13.5px;
       font-weight: 500;
       color: #f2f3f5;
       line-height: 1.35;
@@ -269,7 +277,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       word-break: break-word;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
     /* Inner Discord Profile Container */
@@ -630,6 +638,7 @@
                   <a href="https://open.spotify.com/user/31y5cwc3fd2pccc2uyrrjmj7swry?si=407f5f33c64c4dd8" class="brick-btn" target="_blank" rel="noopener noreferrer">Spotify</a>
                   <a href="https://www.roblox.com/users/9602674116/profile" class="brick-btn" target="_blank" rel="noopener noreferrer">Roblox</a>
                   <a href="https://www.xbox.com/play/user/JST20000" class="brick-btn" target="_blank" rel="noopener noreferrer">Xbox</a>
+                  <a href="https://github.com/Diamondcore324?tab=repositories" class="brick-btn" target="_blank" rel="noopener noreferrer">Github</a>
                 </div>
 
                 <div class="right-quote-box" id="quote-1448088210667209068">"Sometimes things happen in your life. It's overwhelming and it's a strong feeling. Sometimes you wake up pissed, the people around you make you want to just close your eyes and have it all die. It's okay tho. You are strong and you will make it through. I love my friends and the ones I'm close to, and yeah I like my friends that are girls alot. They are cool to hang around with and it's cool just having friends and hanging out with everyone. You will always be able to express your feelings to me, I will listen"</div>
